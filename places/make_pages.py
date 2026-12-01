@@ -4,11 +4,32 @@ from collections import defaultdict
 S = '/tmp/claude-0/-home-claude/1d6d6033-5f43-54b1-b899-79f6ed6e4a1f/scratchpad/'
 R = '/home/claude/kidhar-chale/'
 U = 'https://piyushkumarchoudhary31-eng.github.io/kidhar-chale/'
-TODAY = '2026-11-28'
+TODAY = '2026-12-01'
+TODAY_TXT = '1 Dec 2026'
 P = json.load(open(S + 'places.json'))
 CO = {}
 for l in open(S + 'coords.txt'):
     n, a, b = l.strip().split('|'); CO[n] = (float(a), float(b))
+SIGHTS = json.load(open(S + 'seo/sights.json'))
+STATEINFO = {x['n']: x for x in json.load(open(S + 'seo/states.json'))}
+_enf = open(S + 'know/enforce.js').read()
+def _tbl(name):
+    m = re.search(r'const ' + name + r'=\{(.*?)\};', _enf, re.S); d = {}
+    for k, v in re.findall(r"(?:'([^']+)'|(\w+)):'((?:[^'\\]|\\.)*)'", m.group(1)) if False else []: pass
+    for mm in re.finditer(r"(?:'([^']+)'|([a-z ]+)):'((?:[^'\\]|\\.)*)'", m.group(1)): d[(mm.group(1) or mm.group(2)).strip()] = mm.group(3)
+    return d
+STN = _tbl('KC_STN'); BUSS = _tbl('KC_BUS')
+BUSS['delhi'] = 'Kashmere Gate ISBT for Himachal, Punjab, J&K and the Uttarakhand hills; Anand Vihar for UP and Kumaon; Sarai Kale Khan or Bikaner House for Rajasthan'
+AUTHOR = {'@type': 'Person', 'name': 'Piyush Choudhary', 'url': 'https://piyushkumarchoudhary31-eng.github.io/kidhar-chale/about.html', 'sameAs': ['https://www.instagram.com/Piyush_Choudhary_21/']}
+def byline(root): return f'<p class="byline">By <a href="{root}about.html">Piyush Choudhary</a> · checked {TODAY_TXT}</p>'
+def webpage(url, name, typ='WebPage'): return {'@type': typ, '@id': url + '#page', 'url': url, 'name': name, 'inLanguage': 'en-IN', 'dateModified': TODAY, 'author': AUTHOR, 'isPartOf': {'@type': 'WebSite', 'name': 'Kidhar Chale?', 'url': U}}
+def fee_txt(f):
+    f = str(f or '')
+    return f.split(' · ')[0] if f else ''
+def tt_txt(t):
+    try:
+        a = t[0]; return f'{a[0]}–{a[1]}'.replace('ss', 'sunset').replace('sr', 'sunrise')
+    except Exception: return ''
 PLANS = {x['n']: x for x in json.load(open(S + 'pages/plans.json')) if 'plan' in x}
 MS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 TAG = {'u': 'Underrated', 'r': 'Remote', 'b': 'Beaches', 'm': 'Mountains', 's': 'Snow', 't': 'Treks', 'l': 'Lakes', 'w': 'Waterfalls', 'd': 'Desert',
@@ -107,8 +128,12 @@ def page(p):
     root = '../'
     url = f'{U}places/{p["slug"]}.html'
     ab = p['abroad']
-    title = f'{p["n"]} on a Budget: Best Time, How to Reach, Cost | Kidhar Chale?'
+    title = f'{p["n"]} on a Budget: Best Time, Cost, How to Reach | Kidhar Chale?'
+    if len(title) > 62: title = f'{p["n"]} on a Budget: Best Time, Cost, How to Reach'
+    if len(title) > 62: title = f'{p["n"]} on a Budget: Best Time and Cost'
+    if len(title) > 62: title = f'{p["n"]} Budget Travel Guide'
     desc = f'{p["why"]} Best time: {months(p["best"])}. {p["reach"]}.'
+    if len(desc) < 110: desc += ' ' + ('Daily cost and a sample budget.' if PLANS.get(p['n']) else 'Daily cost and how to plan it.')
     if len(desc) > 158: desc = desc[:155].rsplit(' ', 1)[0] + '…'
     c = CO.get(p['n'])
     ld = {'@context': 'https://schema.org', '@graph': [
@@ -120,7 +145,7 @@ def page(p):
             {'@type': 'ListItem', 'position': 1, 'name': 'Kidhar Chale?', 'item': U},
             {'@type': 'ListItem', 'position': 2, 'name': 'Places', 'item': U + 'places/'},
             {'@type': 'ListItem', 'position': 3, 'name': p['state'], 'item': f'{U}places/{p["ss"]}.html'},
-            {'@type': 'ListItem', 'position': 4, 'name': p['n'], 'item': url}]}]}
+            {'@type': 'ListItem', 'position': 4, 'name': p['n'], 'item': url}]}, webpage(url, title)]}
     pl = PLANS.get(p['n'])
     faq = [(f'When is the best time to visit {p["n"]}?', f'{months(p["best"])}. ' + ('These months have the best weather for a budget trip.' if not ab else 'These months have the best weather; flights are usually cheaper outside school holidays.')),
            (f'How do I reach {p["n"]}?', p['reach'] + '.' if not p['reach'].endswith('.') else p['reach']),
@@ -131,7 +156,7 @@ def page(p):
     h = HEAD.format(og=OG, title=E(title), desc=E(desc), url=url, U=U, root=root, ld=json.dumps(ld, ensure_ascii=False))
     h += f'<nav class="crumbs" aria-label="Breadcrumb"><a href="{root}places/">Places</a> › <a href="{p["ss"]}.html">{E(p["state"])}</a> › <span>{E(p["n"])}</span></nav>\n<main>\n'
     h += f'<div class="kc-ph kc-ph-wait" data-ph="{E(p["n"])}|{E(p["state"])}" aria-hidden="true"></div>\n'
-    h += f'<h1>{E(p["n"])}</h1><p class="lede">{E(p["why"])}</p>\n'
+    h += f'<h1>{E(p["n"])}</h1>{byline(root)}<p class="lede">{E(p["why"])}</p>\n'
     h += '<p class="tags">' + ''.join(f'<span>{TAGE.get(t, "")} {TAG[t]}</span>' for t in p['tags'] if t in TAG) + (f'<span>🌏 {E(p["state"])}</span>' if ab else f'<span>📍 {E(p["state"])}</span>') + '</p>\n'
     h += '<section class="card facts"><dl>'
     h += f'<div><dt>Best time</dt><dd>{months(p["best"])}</dd></div>'
@@ -139,6 +164,14 @@ def page(p):
     h += f'<div><dt>Daily cost</dt><dd>{cost_txt(p["cost"], ab)}</dd></div>'
     if c: h += f'<div><dt>On the map</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query={c[0]},{c[1]}" target="_blank" rel="noopener">Google Maps</a> · <a href="https://www.openstreetmap.org/?mlat={c[0]}&amp;mlon={c[1]}#map=11/{c[0]}/{c[1]}" target="_blank" rel="noopener">OpenStreetMap</a></dd></div>'
     h += '</dl><div class="kc-real" data-place="' + E(p['n']) + '"></div></section>\n'
+    sg = [x for x in SIGHTS if x['c'].lower() == p['n'].lower()]
+    if sg and not ab:
+        h += f'<section class="card"><h2>What to see in {E(p["n"])}</h2><ul class="sights">' + ''.join(
+            f'<li><b>{E(x["n"])}</b>' + (f' <span>{E(tt_txt(x.get("t")))}</span>' if tt_txt(x.get('t')) else '') + (f'<small>{E(fee_txt(x.get("fee")))}</small>' if fee_txt(x.get('fee')) else '') + '</li>' for x in sg) + '</ul><p class="muted">Timings and fees are the latest we checked; they change, so confirm at the gate or on the official site.</p></section>\n'
+    k = p['n'].lower()
+    arr = [x for x in [('By train', STN.get(k)), ('By bus', BUSS.get(k))] if x[1]]
+    if arr and not ab:
+        h += f'<section class="card"><h2>Arriving in {E(p["n"])}</h2><dl>' + ''.join(f'<div><dt>{a}</dt><dd>{E(b[0].upper() + b[1:])}</dd></div>' for a, b in arr) + '</dl></section>\n'
     if pl:
         d = pl['plan']['days']; n = len(d)
         h += f'<section class="card"><h2>Sample budget from {E(pl["from"])}</h2>'
@@ -168,26 +201,95 @@ def state_page(state, lst):
     root = '../'; ss = slug(state) + '-places'; ab = lst[0]['abroad']
     url = f'{U}places/{ss}.html'
     title = f'{len(lst)} Budget Places to Visit in {state} | Kidhar Chale?'
+    if len(title) > 62: title = f'{len(lst)} Budget Places to Visit in {state}'
     desc = f'{len(lst)} places in {state} for budget travellers, with the best time to go, how to reach and daily cost: ' + ', '.join(p['n'] for p in lst[:6]) + ' and more.'
     if len(desc) > 158: desc = desc[:155].rsplit(' ', 1)[0] + '…'
-    ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': f'Places to visit in {state}', 'itemListElement': [
-        {'@type': 'ListItem', 'position': i + 1, 'url': f'{U}places/{p["slug"]}.html', 'name': p['n']} for i, p in enumerate(lst)]}
+    ld = {'@context': 'https://schema.org', '@graph': [{'@type': 'ItemList', 'name': f'Places to visit in {state}', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'url': f'{U}places/{p["slug"]}.html', 'name': p['n']} for i, p in enumerate(lst)]},
+        {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Kidhar Chale?', 'item': U}, {'@type': 'ListItem', 'position': 2, 'name': 'Places', 'item': U + 'places/'}, {'@type': 'ListItem', 'position': 3, 'name': state, 'item': url}]},
+        webpage(url, title, 'CollectionPage')]}
     h = HEAD.format(og=f'{U}places/og/{ss}.png', title=E(title), desc=E(desc), url=url, U=U, root=root, ld=json.dumps(ld, ensure_ascii=False))
     h += f'<nav class="crumbs" aria-label="Breadcrumb"><a href="{root}places/">Places</a> › <span>{E(state)}</span></nav>\n<main>\n'
-    h += f'<h1>Budget places in {E(state)}</h1><p class="lede">{len(lst)} places picked for students and budget travellers, sorted with the cheapest first.</p>\n<ul class="near grid">'
+    si = STATEINFO.get(state)
+    h += f'<h1>Budget places in {E(state)}</h1>{byline(root)}<p class="lede">{E(si["intro"]) + " " if si else ""}{len(lst)} places picked for students and budget travellers, sorted with the cheapest first.</p>\n'
+    mc = defaultdict(int)
+    for q in lst:
+        for part in q['best'].split(','):
+            a, _, b = part.partition('-'); a = int(a); b = int(b or a); rng = range(a, b + 1) if b >= a else list(range(a, 13)) + list(range(1, b + 1))
+            for m in rng: mc[m] += 1
+    topm = [MS[m - 1] for m, _ in sorted(mc.items(), key=lambda x: -x[1])[:3]]
+    cheap = [q['n'] for q in sorted(lst, key=lambda x: (x['cost'], x['n']))[:3]]
+    if si:
+        li = lambda a: '<ul>' + ''.join(f'<li>{E(x)}</li>' for x in a) + '</ul>'
+        h += '<section class="card stinfo"><div class="cols">' + f'<div><h2>Best time</h2><p>{E(si["best"])}</p><h2>Capital</h2><p>{E(si["cap"])}</p></div>' + f'<div><h2>Must-eat</h2>{li(si["food"])}</div><div><h2>Must-do</h2>{li(si["must"])}</div><div><h2>Bring home</h2>{li(si["buy"])}</div><div><h2>Festivals</h2>{li(si["fest"])}</div>' + (f'<div><h2>Cafés</h2><p>{E(si["cafes"])}</p></div>' if si.get('cafes') else '') + '</div></section>\n'
+    elif ab:
+        v = VISA.get(CODE.get(state, ''))
+        h += '<section class="card stinfo"><div class="cols">' + (f'<div><h2>Visa for Indians</h2><p>{VCAT[v[0]]}. {E(v[1])} Checked November 2026; confirm on the official site.</p></div>' if v else '') + f'<div><h2>Most places are best in</h2><p>{", ".join(topm)}</p></div><div><h2>Cheapest to start with</h2><p>{E(", ".join(cheap))}</p></div></div></section>\n'
+    h += '<ul class="near grid">'
     for p in sorted(lst, key=lambda x: (x['cost'], x['n'])):
         h += f'<li><a href="{p["slug"]}.html"><b>{E(p["n"])}</b><span>{E(p["why"])}</span><small>Best {months(p["best"])} · {"₹" * p["cost"]}</small></a></li>'
     h += '</ul>\n</main>\n' + FOOT.format(root=root)
     return h
 
 
+MONTHS_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+def in_month(best, m):
+    for part in best.split(','):
+        a, _, b = part.partition('-'); a = int(a); b = int(b or a)
+        if (a <= b and a <= m <= b) or (a > b and (m >= a or m <= b)): return True
+    return False
+def li_place(q, extra=''):
+    return f'<li><a href="{q["slug"]}.html"><b>{E(q["n"])}</b><span>{E(q["why"])}</span><small>{extra}Best {months(q["best"])} · {"₹" * q["cost"]}</small></a></li>'
+def month_page(m):
+    name = MONTHS_FULL[m - 1]; sl = f'best-places-in-{name.lower()}'; url = f'{U}places/{sl}.html'
+    ind = [q for q in P if not q['abroad'] and in_month(q['best'], m)]; abr = [q for q in P if q['abroad'] and in_month(q['best'], m)]
+    title = f'Budget Places to Visit in {name} in India | Kidhar Chale?'
+    desc = f'{len(ind)} places in India that are at their best in {name}, cheapest first, with how to reach and daily cost. Plus {len(abr)} budget trips abroad.'
+    ld = {'@context': 'https://schema.org', '@graph': [{'@type': 'ItemList', 'name': f'Budget places to visit in {name}', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': f'{U}places/{q["slug"]}.html', 'name': q['n']} for i, q in enumerate(sorted(ind, key=lambda x: (x['cost'], x['n']))[:50])]},
+        {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Kidhar Chale?', 'item': U}, {'@type': 'ListItem', 'position': 2, 'name': 'Places', 'item': U + 'places/'}, {'@type': 'ListItem', 'position': 3, 'name': name, 'item': url}]}, webpage(url, title, 'CollectionPage')]}
+    h = HEAD.format(og=OG, title=E(title), desc=E(desc), url=url, U=U, root='../', ld=json.dumps(ld, ensure_ascii=False))
+    h += f'<nav class="crumbs" aria-label="Breadcrumb"><a href="../places/">Places</a> › <span>{name}</span></nav>\n<main>\n<h1>Budget places to visit in {name}</h1>{byline("../")}'
+    h += f'<p class="lede">{len(ind)} places in India are at their best in {name}. They are grouped by region and sorted with the cheapest first. "Best" months come from typical weather; check road and pass status before you go.</p>\n'
+    groups = defaultdict(list)
+    for q in ind: groups[q['reg']].append(q)
+    for reg in ['N', 'NE', 'E', 'W', 'S', 'C', 'I']:
+        if groups.get(reg): h += f'<section><h2>{REGN[reg]} <small>{len(groups[reg])}</small></h2><ul class="near grid">' + ''.join(li_place(q) for q in sorted(groups[reg], key=lambda x: (x['cost'], x['n']))) + '</ul></section>\n'
+    if abr: h += f'<section><h2>Abroad in {name} <small>{len(abr)}</small></h2><ul class="near grid">' + ''.join(li_place(q, E(q['state']) + ' · ') for q in sorted(abr, key=lambda x: (x['cost'], x['n']))[:24]) + '</ul></section>\n'
+    h += '<section><h2>Other months</h2><p class="links">' + ' · '.join(f'<a href="best-places-in-{x.lower()}.html">{x}</a>' for x in MONTHS_FULL if x != name) + '</p></section>\n'
+    h += '</main>\n' + FOOT.format(root='../')
+    return sl, h
+WEEKEND_FROM = ['Delhi', 'Mumbai', 'Bengaluru', 'Kolkata', 'Chennai', 'Hyderabad', 'Pune', 'Ahmedabad', 'Jaipur', 'Jodhpur', 'Chandigarh', 'Lucknow']
+CITYCO = {'Delhi': (28.6139, 77.209), 'Mumbai': (19.076, 72.8777), 'Bengaluru': (12.9716, 77.5946), 'Kolkata': (22.5726, 88.3639), 'Chennai': (13.0827, 80.2707), 'Hyderabad': (17.385, 78.4867), 'Pune': (18.5204, 73.8567), 'Ahmedabad': (23.0225, 72.5714), 'Jaipur': (26.9124, 75.7873), 'Jodhpur': (26.2389, 73.0243), 'Chandigarh': (30.7333, 76.7794), 'Lucknow': (26.8467, 80.9462)}
+def weekend_page(city):
+    c = CITYCO[city]; sl = f'weekend-trips-from-{slug(city)}'; url = f'{U}places/{sl}.html'
+    hills = lambda q: any(t in q['tags'] for t in 'ms')
+    rows = []
+    for q in P:
+        if q['abroad'] or q['n'] not in CO or q['n'].lower() == city.lower(): continue
+        d = km(c, CO[q['n']]); road = d * (1.4 if hills(q) else 1.2)
+        if 40 <= road <= 420: rows.append((road, road / (30 if hills(q) else 45), q))
+    rows.sort(key=lambda x: (x[2]['cost'], x[0]))
+    title = f'Weekend Trips from {city} on a Budget | Kidhar Chale?'
+    desc = f'{len(rows)} budget weekend trips within about 400 km of {city}, with road distance, travel time, best months and daily cost. Plan any of them free.'
+    ld = {'@context': 'https://schema.org', '@graph': [{'@type': 'ItemList', 'name': f'Weekend trips from {city}', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': f'{U}places/{q["slug"]}.html', 'name': q['n']} for i, (_, _, q) in enumerate(rows[:50])]},
+        {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Kidhar Chale?', 'item': U}, {'@type': 'ListItem', 'position': 2, 'name': 'Places', 'item': U + 'places/'}, {'@type': 'ListItem', 'position': 3, 'name': f'Weekend trips from {city}', 'item': url}]}, webpage(url, title, 'CollectionPage')]}
+    h = HEAD.format(og=OG, title=E(title), desc=E(desc), url=url, U=U, root='../', ld=json.dumps(ld, ensure_ascii=False))
+    h += f'<nav class="crumbs" aria-label="Breadcrumb"><a href="../places/">Places</a> › <span>Weekend trips from {E(city)}</span></nav>\n<main>\n<h1>Weekend trips from {E(city)} on a budget</h1>{byline("../")}'
+    h += f'<p class="lede">{len(rows)} places within about 400 km by road, cheapest first. Distances and times are estimates for the road; mountain roads are slower. Tap "Plan" to get buses, trains, beds and a day-by-day budget from {E(city)}.</p>\n<ul class="near grid">'
+    for road, hrs, q in rows:
+        h += f'<li><a href="{q["slug"]}.html"><b>{E(q["n"])}</b><span>{E(q["why"])}</span><small>~{round(road / 10) * 10} km · ~{max(1, round(hrs * 2) / 2):g} h · best {months(q["best"])} · {"₹" * q["cost"]}</small></a> <a class="plan-s" href="../?from={E(city)}&amp;to={E(q["n"])}&amp;days=2#plan">Plan</a></li>'
+    h += '</ul>\n<section><h2>Weekend trips from other cities</h2><p class="links">' + ' · '.join(f'<a href="weekend-trips-from-{slug(x)}.html">{x}</a>' for x in WEEKEND_FROM if x != city) + '</p></section>\n'
+    h += '</main>\n' + FOOT.format(root='../')
+    return sl, h
 def index_page():
     root = '../'; url = f'{U}places/'
-    title = 'All 1,000 Places: Budget Travel Guides for India and Abroad | Kidhar Chale?'
+    title = '1,000 Budget Travel Guides for India and Abroad | Kidhar Chale?'
     desc = 'Every place on Kidhar Chale?: 643 in India and 357 abroad, with the best time to go, how to reach and daily cost, grouped by state and country.'
     ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'All places', 'url': url}
     h = HEAD.format(og=OG, title=E(title), desc=E(desc), url=url, U=U, root=root, ld=json.dumps(ld))
-    h += '<main>\n<h1>All 1,000 places</h1><p class="lede">643 places in India and 357 abroad. Pick a state or country.</p>\n'
+    h += '<main>\n<h1>All 1,000 places</h1><p class="lede">643 places in India and 357 abroad. Pick a state or country, a month, or a weekend trip from your city.</p>\n'
+    h += '<section><h2>Where to go by month</h2><p class="links">' + ' · '.join(f'<a href="best-places-in-{x.lower()}.html">{x}</a>' for x in MONTHS_FULL) + '</p></section>\n'
+    h += '<section><h2>Weekend trips from your city</h2><p class="links">' + ' · '.join(f'<a href="weekend-trips-from-{slug(x)}.html">{x}</a>' for x in WEEKEND_FROM) + '</p></section>\n'
     groups = defaultdict(list)
     for st, lst in by_state.items(): groups[state_reg[st]].append((st, lst))
     for reg in ['N', 'NE', 'E', 'W', 'S', 'C', 'I', 'XSA', 'XSE', 'XEA', 'XME', 'XEU', 'XAF', 'XAM', 'XOC']:
@@ -207,8 +309,14 @@ for p in P: open(out + p['slug'] + '.html', 'w').write(page(p))
 for st, lst in by_state.items(): open(out + slug(st) + '-places.html', 'w').write(state_page(st, lst))
 assert not set(slug(s) + '-places' for s in by_state) & set(p['slug'] for p in P), 'state slug clashes with a place slug'
 open(out + 'index.html', 'w').write(index_page())
+EXTRA = []
+for m in range(1, 13):
+    sl, h = month_page(m); open(out + sl + '.html', 'w').write(h); EXTRA.append(sl)
+for cty in WEEKEND_FROM:
+    sl, h = weekend_page(cty); open(out + sl + '.html', 'w').write(h); EXTRA.append(sl)
 # sitemap
 urls = [(U, '1.0', 'weekly'), (U + 'places/', '0.8', 'weekly')] + [(f'{U}places/{slug(st)}-places.html', '0.6', 'monthly') for st in by_state] + [(f'{U}places/{p["slug"]}.html', '0.7', 'monthly') for p in P]
+urls += [(f'{U}places/{x}.html', '0.7', 'monthly') for x in EXTRA]
 urls += [(U + x, '0.4', 'monthly') for x in ['student-savings.html', 'passes-and-permits.html', 'about.html']] + [(U + x, '0.2', 'yearly') for x in ['privacy.html', 'terms.html']]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
     f'  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod><changefreq>{f}</changefreq><priority>{pr}</priority></url>\n' for u, pr, f in urls) + '</urlset>\n'

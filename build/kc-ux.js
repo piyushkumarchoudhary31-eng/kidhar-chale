@@ -185,7 +185,7 @@ const top=$('header.top')||$('header');if(top)top.appendChild(lb);setLb();if(lan
   const vp=$('#v-plan'),seg=vp&&vp.querySelector(':scope > .seg'),form=$('#p-form'),head=$('#p-head'),out=$('#p-out');
   if(vp&&seg&&form&&head&&out&&!$('#kc-hero')){
     const H=document.createElement('div');H.id='kc-hero';H.className='kc-col';
-    H.innerHTML=`<div class="kc-hero-top"><div class="kc-hero-txt"><p class="kc-kick">Free trip planner for India · no ads · no sign-up</p><h1>Plan a budget trip in seconds</h1><p class="kc-hero-sub">Buses, trains, beds and food, day by day, with what it really costs. Don't know where to go? Let us pick.</p></div><div class="kc-hero-pass"></div></div>`;
+    H.innerHTML=`<div class="kc-hero-top"><div class="kc-hero-txt"><p class="kc-kick">Free trip planner for India · no ads · no sign-up</p><h2 class="kc-hero-h">Plan a budget trip in seconds</h2><p class="kc-hero-sub">Buses, trains, beds and food, day by day, with what it really costs. Don't know where to go? Let us pick.</p></div><div class="kc-hero-pass"></div></div>`;
     const A=document.createElement('div');A.id='kc-pa';A.className='kc-col';
     seg.before(H);H.append(A);A.append(seg,form);['wiz','welcome'].forEach(i=>{const e=document.getElementById(i);if(e)A.append(e)});
     const B=document.createElement('div');B.id='kc-pb';B.className='kc-col';H.after(B);B.append(head,out)}
