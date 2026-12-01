@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'sha256-034McULo8MapBdCdrQhn7wwqEPsJdhOkRlW9G71oRDc=' 'sha256-G3aXBxruhXN656T7w6RrqmDNCIgea433xWz8k6Oc4Mo=' 'sha256-QoMl/ODRUCIcosF0+RcqJlCA2wvXgi/HQBKCTD3HNKU=' 'sha256-Yi7Zu0BvK1zlFBdx7rMrIMy4tBRrdH+L2ULX+9f72q0=' 'sha256-ZdYC04B8LpcDl1vj7UcAZX8GgAnQ7Tw8o08H96MY/80=' 'sha256-tSDjBzDeD8Wp8RTN8hwV8HY79/g5mUaYfFN/dsH1BPA=' 'sha256-vxi/t+awC7kQuygqreVovXvw6IW7mvjhlB/w4PW3Bb0=' https://cdnjs.cloudflare.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://upload.wikimedia.org https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.g.doubleclick.net https://www.google.com; connect-src 'self' https://open.er-api.com https://en.wikipedia.org https://commons.wikimedia.org https://api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://upload.wikimedia.org https://*.g.doubleclick.net https://www.google.com; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'sha256-034McULo8MapBdCdrQhn7wwqEPsJdhOkRlW9G71oRDc=' 'sha256-G3aXBxruhXN656T7w6RrqmDNCIgea433xWz8k6Oc4Mo=' 'sha256-QoMl/ODRUCIcosF0+RcqJlCA2wvXgi/HQBKCTD3HNKU=' 'sha256-Yi7Zu0BvK1zlFBdx7rMrIMy4tBRrdH+L2ULX+9f72q0=' 'sha256-fegCvrWDtBhWIZ6ZjQYkjuYvw+6Vg+y8TwLlZTxJiVk=' 'sha256-tSDjBzDeD8Wp8RTN8hwV8HY79/g5mUaYfFN/dsH1BPA=' 'sha256-vxi/t+awC7kQuygqreVovXvw6IW7mvjhlB/w4PW3Bb0=' https://cdnjs.cloudflare.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://upload.wikimedia.org https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.g.doubleclick.net https://www.google.com; connect-src 'self' https://open.er-api.com https://en.wikipedia.org https://commons.wikimedia.org https://api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://upload.wikimedia.org https://*.g.doubleclick.net https://www.google.com; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Plan a budget trip in seconds: day-by-day bus and train routes, cheap stays and real costs in ₹. 643 places in India, 357 abroad. Free, no sign-up.">
@@ -530,7 +530,7 @@ header.top{flex-wrap:wrap}
   #kc-pb{display:flex;flex-direction:column;gap:18px;order:2}
   .kc-hero-top{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:36px;align-items:center}
   .kc-kick{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
-  .kc-hero-txt h1{font-family:var(--display);font-weight:800;font-size:46px;line-height:1.05;letter-spacing:-1px;margin:8px 0 10px;text-wrap:balance}
+  .kc-hero-txt h1,.kc-hero-txt .kc-hero-h{font-family:var(--display);font-weight:800;font-size:46px;line-height:1.05;letter-spacing:-1px;margin:8px 0 10px;text-wrap:balance}
   .kc-hero-sub{font-size:17px;color:var(--muted);max-width:52ch}
   .kc-hero-pass .pass{margin:0}
   #kc-pa{display:flex;flex-direction:column;gap:0}
@@ -785,6 +785,9 @@ section[id^="v-"]:not([hidden]) .genre .e,section[id^="v-"]:not([hidden]) .kc-tr
 .kc-gcol ul{list-style:none;margin:0;padding:0}
 .kc-gcol a{color:inherit}
 
+.kc-vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+h1.brand{margin:0}
+
 
 /* ---------- ACCOUNT: header button, Tools card, sign-in sheet ---------- */
 .kc-acct-btn{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:6px 12px;min-height:40px;border:2px solid var(--edge);border-radius:4px;background:var(--surface);color:var(--ink);font-size:13px;font-weight:800;box-shadow:none;transition:background .15s,transform .15s}
@@ -1012,7 +1015,7 @@ nav.tabs button:focus-visible,.kc-side nav.tabs button:focus-visible{outline:2.5
 
 <div class="wrap">
 <header class="top">
-  <div><p class="brand">Kidhar Chale<b>?</b></p><p class="tagline">Travel more, spend less · free forever</p></div>
+  <div><h1 class="brand">Kidhar Chale<b>?</b><span class="kc-vh"> Free budget trip planner for India</span></h1><p class="tagline">Travel more, spend less · free forever</p></div>
 </header>
 <div class="pass" id="pass" aria-label="Your current trip">
   <div class="rt">
@@ -4228,7 +4231,7 @@ const top=$('header.top')||$('header');if(top)top.appendChild(lb);setLb();if(lan
   const vp=$('#v-plan'),seg=vp&&vp.querySelector(':scope > .seg'),form=$('#p-form'),head=$('#p-head'),out=$('#p-out');
   if(vp&&seg&&form&&head&&out&&!$('#kc-hero')){
     const H=document.createElement('div');H.id='kc-hero';H.className='kc-col';
-    H.innerHTML=`<div class="kc-hero-top"><div class="kc-hero-txt"><p class="kc-kick">Free trip planner for India · no ads · no sign-up</p><h1>Plan a budget trip in seconds</h1><p class="kc-hero-sub">Buses, trains, beds and food, day by day, with what it really costs. Don't know where to go? Let us pick.</p></div><div class="kc-hero-pass"></div></div>`;
+    H.innerHTML=`<div class="kc-hero-top"><div class="kc-hero-txt"><p class="kc-kick">Free trip planner for India · no ads · no sign-up</p><h2 class="kc-hero-h">Plan a budget trip in seconds</h2><p class="kc-hero-sub">Buses, trains, beds and food, day by day, with what it really costs. Don't know where to go? Let us pick.</p></div><div class="kc-hero-pass"></div></div>`;
     const A=document.createElement('div');A.id='kc-pa';A.className='kc-col';
     seg.before(H);H.append(A);A.append(seg,form);['wiz','welcome'].forEach(i=>{const e=document.getElementById(i);if(e)A.append(e)});
     const B=document.createElement('div');B.id='kc-pb';B.className='kc-col';H.after(B);B.append(head,out)}

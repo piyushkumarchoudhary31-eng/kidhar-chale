@@ -1,3 +1,5 @@
+# Kidhar Chale? — free budget trip planner
+# Everything public may be crawled, including by AI search tools.
 User-agent: *
 Allow: /
 
