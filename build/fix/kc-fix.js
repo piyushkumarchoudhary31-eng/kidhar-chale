@@ -30,3 +30,8 @@
   ['#t-date','#s-in','#p-start','#w-start'].forEach(s=>{const el=document.querySelector(s);if(!el)return;el.min=t;if(el.value&&el.value<t){el.value=t;el.dispatchEvent(new Event('change',{bubbles:true}))}});
   document.addEventListener('focusin',e=>{const el=e.target;if(el&&el.classList&&el.classList.contains('kc-cal-d'))el.min=t});
 })();
+
+/* partner links carry rel="sponsored" once partner IDs are switched on (Google's rule for paid links) */
+(()=>{const A=(window.KC_CONFIG&&KC_CONFIG.aff)||{};const hosts=[A.booking&&'booking.com',A.agoda&&'agoda.com'].filter(Boolean);if(!hosts.length)return;
+  const mark=r=>(r.querySelectorAll?r:document).querySelectorAll('a[href]').forEach(a=>{if(hosts.some(h=>a.hostname.endsWith(h))&&!/sponsored/.test(a.rel))a.rel=(a.rel+' sponsored').trim()});
+  mark(document);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)mark(n)}))).observe(document.body,{childList:true,subtree:true})})();
