@@ -923,6 +923,11 @@ nav.tabs button:focus-visible,.kc-side nav.tabs button:focus-visible{outline:2.5
 .kc-keys{margin:6px 0 0;font-size:13px;color:var(--muted)}
 .kc-keys kbd{font-family:var(--mono,monospace);border:1.5px solid var(--edge);border-radius:4px;padding:0 5px;background:var(--surface);color:var(--ink)}
 
+/* Stop phones (iPhone Safari) from zooming in when a text box is tapped: boxes need 16px text on touch screens */
+@media (hover:none) and (pointer:coarse){
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea{font-size:16px!important}
+}
+
 
 /* ---------- TRIP ROUTE card (top of every plan) ---------- */
 .kc-troute{--kt-sea:color-mix(in srgb,var(--pop) 13%,var(--bg));--kt-land:var(--surface);--kt-border:color-mix(in srgb,var(--edge) 32%,var(--surface));--kt-visit:color-mix(in srgb,var(--accent) 15%,var(--surface));--kt-grid:color-mix(in srgb,var(--pop) 20%,transparent);display:flex;flex-direction:column;gap:12px}
