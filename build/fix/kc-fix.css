@@ -56,3 +56,8 @@ nav.tabs button:focus-visible,.kc-side nav.tabs button:focus-visible{outline:2.5
 [aria-invalid="true"]{border-color:var(--bad,#b3261e)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--bad,#b3261e) 25%,transparent)}
 .kc-keys{margin:6px 0 0;font-size:13px;color:var(--muted)}
 .kc-keys kbd{font-family:var(--mono,monospace);border:1.5px solid var(--edge);border-radius:4px;padding:0 5px;background:var(--surface);color:var(--ink)}
+
+/* Stop phones (iPhone Safari) from zooming in when a text box is tapped: boxes need 16px text on touch screens */
+@media (hover:none) and (pointer:coarse){
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea{font-size:16px!important}
+}
