@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'sha256-034McULo8MapBdCdrQhn7wwqEPsJdhOkRlW9G71oRDc=' 'sha256-G3aXBxruhXN656T7w6RrqmDNCIgea433xWz8k6Oc4Mo=' 'sha256-QWwuxZVL2m2aQLMrtBWnzCJanyaSFEJeeOhxgGHw+ec=' 'sha256-QoMl/ODRUCIcosF0+RcqJlCA2wvXgi/HQBKCTD3HNKU=' 'sha256-Yi7Zu0BvK1zlFBdx7rMrIMy4tBRrdH+L2ULX+9f72q0=' 'sha256-tSDjBzDeD8Wp8RTN8hwV8HY79/g5mUaYfFN/dsH1BPA=' 'sha256-vxi/t+awC7kQuygqreVovXvw6IW7mvjhlB/w4PW3Bb0=' https://cdnjs.cloudflare.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://upload.wikimedia.org https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.g.doubleclick.net https://www.google.com; connect-src 'self' https://open.er-api.com https://en.wikipedia.org https://commons.wikimedia.org https://api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://upload.wikimedia.org https://*.g.doubleclick.net https://www.google.com; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'sha256-034McULo8MapBdCdrQhn7wwqEPsJdhOkRlW9G71oRDc=' 'sha256-G3aXBxruhXN656T7w6RrqmDNCIgea433xWz8k6Oc4Mo=' 'sha256-QoMl/ODRUCIcosF0+RcqJlCA2wvXgi/HQBKCTD3HNKU=' 'sha256-TjNjJLBygP8ogGX2upH9FTubmtelvFm09K289niwFkg=' 'sha256-Yi7Zu0BvK1zlFBdx7rMrIMy4tBRrdH+L2ULX+9f72q0=' 'sha256-tSDjBzDeD8Wp8RTN8hwV8HY79/g5mUaYfFN/dsH1BPA=' 'sha256-vxi/t+awC7kQuygqreVovXvw6IW7mvjhlB/w4PW3Bb0=' https://cdnjs.cloudflare.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://upload.wikimedia.org https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.g.doubleclick.net https://www.google.com; connect-src 'self' https://open.er-api.com https://en.wikipedia.org https://commons.wikimedia.org https://api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://upload.wikimedia.org https://*.g.doubleclick.net https://www.google.com; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Plan a budget trip in seconds: day-by-day bus and train routes, cheap stays and real costs in ₹. 643 places in India, 357 abroad. Free, no sign-up.">
@@ -918,6 +918,10 @@ nav.tabs button:focus-visible,.kc-side nav.tabs button:focus-visible{outline:2.5
 /* stay: check-in, nights and people on one line */
 #v-stay .row:has(#s-in){display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:8px}
 #v-stay .row:has(#s-in) label{min-width:0}
+.kc-need{margin:-4px 0 6px;color:var(--bad,#b3261e);font-size:13.5px;font-weight:600}
+[aria-invalid="true"]{border-color:var(--bad,#b3261e)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--bad,#b3261e) 25%,transparent)}
+.kc-keys{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.kc-keys kbd{font-family:var(--mono,monospace);border:1.5px solid var(--edge);border-radius:4px;padding:0 5px;background:var(--surface);color:var(--ink)}
 
 
 /* ---------- TRIP ROUTE card (top of every plan) ---------- */
@@ -4278,7 +4282,7 @@ const top=$('header.top')||$('header');if(top)top.appendChild(lb);setLb();if(lan
     foot.before(F);
     F.addEventListener('click',e=>{const b=e.target.closest('[data-kcf]');if(!b)return;const a=b.dataset.kcf;
       if(a==='pick'){goTab('plan');const m=$('#m-pick');if(m)m.click();return}
-      if(a==='example'){goTab('plan');const x=$('#p-example');if(x)x.click();return}
+      if(a==='example'){goTab('plan');const t=$('#p-to');if(t&&!t.offsetParent){const k=$('#m-know');if(k)k.click()}const x=$('#p-example');if(x)x.click();setTimeout(()=>{const o=$('#p-out');if(o&&o.offsetParent){let e=document.elementFromPoint(innerWidth/2,4),hb=0;while(e&&e!==document.body){if(/fixed|sticky/.test(getComputedStyle(e).position)){hb=e.getBoundingClientRect().bottom;break}e=e.parentElement}window.scrollTo({top:o.getBoundingClientRect().top+scrollY-hb-12,behavior:'smooth'})}},120);return}
       if(a==='lang'){const l=$('.kc-lang');if(l)l.click();return}
       if(a==='keys')return;
       if(a.startsWith('x:')){goTab('explore');const s=document.querySelectorAll('#v-explore > .seg button')[+a.slice(2)];if(s)s.click();return}
@@ -5137,6 +5141,27 @@ window.kcPhoto=(()=>{
 (()=>{const A=(window.KC_CONFIG&&KC_CONFIG.aff)||{};const hosts=[A.booking&&'booking.com',A.agoda&&'agoda.com'].filter(Boolean);if(!hosts.length)return;
   const mark=r=>(r.querySelectorAll?r:document).querySelectorAll('a[href]').forEach(a=>{if(hosts.some(h=>a.hostname.endsWith(h))&&!/sponsored/.test(a.rel))a.rel=(a.rel+' sponsored').trim()});
   mark(document);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)mark(n)}))).observe(document.body,{childList:true,subtree:true})})();
+
+/* ===== buttons that did nothing when a box was empty now say what is missing ===== */
+(()=>{const $=s=>document.querySelector(s),hi=()=>document.documentElement.lang==='hi';
+  const say=(el,en,h)=>{if(!el)return;const lab=el.closest('label')||el;let m=lab.nextElementSibling;
+    if(!m||!m.classList.contains('kc-need')){m=document.createElement('p');m.className='kc-need';m.setAttribute('role','alert');lab.after(m)}
+    m.textContent=hi()?h:en;el.setAttribute('aria-invalid','true');el.focus({preventScroll:true});el.scrollIntoView({block:'center',behavior:'smooth'});
+    const off=()=>{m.remove();el.removeAttribute('aria-invalid');el.removeEventListener('input',off);el.removeEventListener('change',off)};el.addEventListener('input',off);el.addEventListener('change',off)};
+  const checks={
+    'm-add':()=>!+$('#m-amt').value&&[$('#m-amt'),'Type how much you spent, e.g. 80','कितना खर्च हुआ, लिखें — जैसे 80'],
+    'g-add':()=>!$('#g-names').value.trim()?[$('#g-names'),'First write who is in the group, e.g. Piyush, Aman','पहले ग्रुप के नाम लिखें — जैसे Piyush, Aman']
+      :!$('#g-who').value?[$('#g-who'),'Pick who paid','किसने पैसे दिए, चुनें']
+      :!+$('#g-amt').value&&[$('#g-amt'),'Type the amount, e.g. 600','रकम लिखें — जैसे 600'],
+    'c-ask':()=>!$('#c-any').value.trim()&&[$('#c-any'),'Type a place name first, e.g. Hampi','पहले जगह का नाम लिखें — जैसे Hampi']};
+  document.addEventListener('click',e=>{const b=e.target.closest('#m-add,#g-add,#c-ask');if(!b)return;const r=checks[b.id]();if(r)say(...r)},true);
+  document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='c-any'){e.preventDefault();const b=$('#c-ask');if(b)b.click()}});
+  /* footer "Keyboard" link: show the shortcuts instead of doing nothing */
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-kcf="keys"]');if(!b)return;let p=b.parentElement.querySelector('.kc-keys');
+    if(p){p.remove();b.setAttribute('aria-expanded','false');return}
+    p=document.createElement('p');p.className='kc-keys';p.innerHTML=hi()?'<kbd>1</kbd>–<kbd>5</kbd> से टैब बदलें · <kbd>/</kbd> से जगह खोजें':'Press <kbd>1</kbd>–<kbd>5</kbd> to switch tabs · <kbd>/</kbd> to search places';
+    b.after(p);b.setAttribute('aria-expanded','true')});
+})();
 
 /* ===== TRIP ROUTE: start city → train/bus → cities → places A B C, drawn on a real India map, at the top of every plan ===== */
 (()=>{
