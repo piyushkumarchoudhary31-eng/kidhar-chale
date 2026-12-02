@@ -1,0 +1,13 @@
+
+/* ===== UX round 2 ===== */
+.kc-pnote{margin:8px 0 0;padding:8px 10px;border:1.5px dashed var(--edge);border-radius:6px;font-size:14px;color:var(--ink);background:color-mix(in srgb,var(--pop,#24508E) 8%,var(--surface))}
+.kc-xsug .kc-sugrow{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+.kc-xsug .kc-sugrow button{width:auto;flex:0 0 auto;min-width:96px}
+/* bigger tap area for the Wikipedia / Wikivoyage / Map / Photos links on place cards */
+@media (pointer:coarse){.xlinks a{display:inline-flex;align-items:center;min-height:40px;padding:0 2px}}
+/* phone turned sideways: slimmer bottom bar so the page has room */
+@media (orientation:landscape) and (max-height:500px) and (max-width:1023px){
+  nav.tabs{padding-top:3px;padding-bottom:max(3px,env(safe-area-inset-bottom,0px));bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+  nav.tabs button{flex-direction:row;justify-content:center;gap:6px;padding:5px 0;font-size:12px;min-height:38px}
+  nav.tabs button svg{width:18px;height:18px}
+}
