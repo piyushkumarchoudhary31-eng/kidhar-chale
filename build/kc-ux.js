@@ -232,7 +232,7 @@ const top=$('header.top')||$('header');if(top)top.appendChild(lb);setLb();if(lan
     foot.before(F);
     F.addEventListener('click',e=>{const b=e.target.closest('[data-kcf]');if(!b)return;const a=b.dataset.kcf;
       if(a==='pick'){goTab('plan');const m=$('#m-pick');if(m)m.click();return}
-      if(a==='example'){goTab('plan');const x=$('#p-example');if(x)x.click();return}
+      if(a==='example'){goTab('plan');const t=$('#p-to');if(t&&!t.offsetParent){const k=$('#m-know');if(k)k.click()}const x=$('#p-example');if(x)x.click();setTimeout(()=>{const o=$('#p-out');if(o&&o.offsetParent){let e=document.elementFromPoint(innerWidth/2,4),hb=0;while(e&&e!==document.body){if(/fixed|sticky/.test(getComputedStyle(e).position)){hb=e.getBoundingClientRect().bottom;break}e=e.parentElement}window.scrollTo({top:o.getBoundingClientRect().top+scrollY-hb-12,behavior:'smooth'})}},120);return}
       if(a==='lang'){const l=$('.kc-lang');if(l)l.click();return}
       if(a==='keys')return;
       if(a.startsWith('x:')){goTab('explore');const s=document.querySelectorAll('#v-explore > .seg button')[+a.slice(2)];if(s)s.click();return}

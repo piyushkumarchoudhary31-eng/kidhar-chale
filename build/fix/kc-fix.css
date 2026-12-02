@@ -52,3 +52,7 @@ nav.tabs button:focus-visible,.kc-side nav.tabs button:focus-visible{outline:2.5
 /* stay: check-in, nights and people on one line */
 #v-stay .row:has(#s-in){display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:8px}
 #v-stay .row:has(#s-in) label{min-width:0}
+.kc-need{margin:-4px 0 6px;color:var(--bad,#b3261e);font-size:13.5px;font-weight:600}
+[aria-invalid="true"]{border-color:var(--bad,#b3261e)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--bad,#b3261e) 25%,transparent)}
+.kc-keys{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.kc-keys kbd{font-family:var(--mono,monospace);border:1.5px solid var(--edge);border-radius:4px;padding:0 5px;background:var(--surface);color:var(--ink)}

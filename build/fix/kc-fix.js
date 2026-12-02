@@ -35,3 +35,24 @@
 (()=>{const A=(window.KC_CONFIG&&KC_CONFIG.aff)||{};const hosts=[A.booking&&'booking.com',A.agoda&&'agoda.com'].filter(Boolean);if(!hosts.length)return;
   const mark=r=>(r.querySelectorAll?r:document).querySelectorAll('a[href]').forEach(a=>{if(hosts.some(h=>a.hostname.endsWith(h))&&!/sponsored/.test(a.rel))a.rel=(a.rel+' sponsored').trim()});
   mark(document);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)mark(n)}))).observe(document.body,{childList:true,subtree:true})})();
+
+/* ===== buttons that did nothing when a box was empty now say what is missing ===== */
+(()=>{const $=s=>document.querySelector(s),hi=()=>document.documentElement.lang==='hi';
+  const say=(el,en,h)=>{if(!el)return;const lab=el.closest('label')||el;let m=lab.nextElementSibling;
+    if(!m||!m.classList.contains('kc-need')){m=document.createElement('p');m.className='kc-need';m.setAttribute('role','alert');lab.after(m)}
+    m.textContent=hi()?h:en;el.setAttribute('aria-invalid','true');el.focus({preventScroll:true});el.scrollIntoView({block:'center',behavior:'smooth'});
+    const off=()=>{m.remove();el.removeAttribute('aria-invalid');el.removeEventListener('input',off);el.removeEventListener('change',off)};el.addEventListener('input',off);el.addEventListener('change',off)};
+  const checks={
+    'm-add':()=>!+$('#m-amt').value&&[$('#m-amt'),'Type how much you spent, e.g. 80','कितना खर्च हुआ, लिखें — जैसे 80'],
+    'g-add':()=>!$('#g-names').value.trim()?[$('#g-names'),'First write who is in the group, e.g. Piyush, Aman','पहले ग्रुप के नाम लिखें — जैसे Piyush, Aman']
+      :!$('#g-who').value?[$('#g-who'),'Pick who paid','किसने पैसे दिए, चुनें']
+      :!+$('#g-amt').value&&[$('#g-amt'),'Type the amount, e.g. 600','रकम लिखें — जैसे 600'],
+    'c-ask':()=>!$('#c-any').value.trim()&&[$('#c-any'),'Type a place name first, e.g. Hampi','पहले जगह का नाम लिखें — जैसे Hampi']};
+  document.addEventListener('click',e=>{const b=e.target.closest('#m-add,#g-add,#c-ask');if(!b)return;const r=checks[b.id]();if(r)say(...r)},true);
+  document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='c-any'){e.preventDefault();const b=$('#c-ask');if(b)b.click()}});
+  /* footer "Keyboard" link: show the shortcuts instead of doing nothing */
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-kcf="keys"]');if(!b)return;let p=b.parentElement.querySelector('.kc-keys');
+    if(p){p.remove();b.setAttribute('aria-expanded','false');return}
+    p=document.createElement('p');p.className='kc-keys';p.innerHTML=hi()?'<kbd>1</kbd>–<kbd>5</kbd> से टैब बदलें · <kbd>/</kbd> से जगह खोजें':'Press <kbd>1</kbd>–<kbd>5</kbd> to switch tabs · <kbd>/</kbd> to search places';
+    b.after(p);b.setAttribute('aria-expanded','true')});
+})();
