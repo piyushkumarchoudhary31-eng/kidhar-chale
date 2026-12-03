@@ -8,6 +8,9 @@ The planner turns a start city, places, days and a budget into a day-by-day plan
 - [All 1,000 places](https://piyushkumarchoudhary31-eng.github.io/kidhar-chale/places/): 643 in India, 357 abroad, each with best months, how to reach, daily cost and a sample budget
 - [Where to go by month](https://piyushkumarchoudhary31-eng.github.io/kidhar-chale/places/best-places-in-december.html): one page per month
 - [Weekend trips from Delhi](https://piyushkumarchoudhary31-eng.github.io/kidhar-chale/places/weekend-trips-from-delhi.html) and 11 other cities
+- [Best places for a solo trip in India](https://piyushkumarchoudhary31-eng.github.io/kidhar-chale/places/solo-trip-in-india.html): backpacker towns with hostel dorms, cheapest first
+- [Cheapest hill stations in India](https://piyushkumarchoudhary31-eng.github.io/kidhar-chale/places/cheapest-hill-stations-in-india.html): mountain towns sorted by daily cost
+- [Offbeat and underrated places in India](https://piyushkumarchoudhary31-eng.github.io/kidhar-chale/places/offbeat-places-in-india.html): grouped by region
 - [Student travel savings in India](https://piyushkumarchoudhary31-eng.github.io/kidhar-chale/student-savings.html)
 - [Mountain passes and permits](https://piyushkumarchoudhary31-eng.github.io/kidhar-chale/passes-and-permits.html)
 
