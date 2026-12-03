@@ -4,8 +4,8 @@ from collections import defaultdict
 S = '/tmp/claude-0/-home-claude/1d6d6033-5f43-54b1-b899-79f6ed6e4a1f/scratchpad/'
 R = '/home/claude/kidhar-chale/'
 U = 'https://piyushkumarchoudhary31-eng.github.io/kidhar-chale/'
-TODAY = '2026-12-01'
-TODAY_TXT = '1 Dec 2026'
+TODAY = '2026-12-03'
+TODAY_TXT = '3 Dec 2026'
 P = json.load(open(S + 'places.json'))
 CO = {}
 for l in open(S + 'coords.txt'):
@@ -115,22 +115,31 @@ HEAD = '''<!doctype html>
 </head><body><div class="wrap">
 <header class="top"><a class="brand" href="{root}"><i>?</i><span>Kidhar Chale<b>?</b></span></a><a class="cta-s" href="{root}#plan">Plan a trip</a></header>
 '''
-FOOT = '''<footer class="foot"><p><a href="{root}">Trip planner</a> · <a href="{root}places/">All 1,000 places</a> · <a href="{root}student-savings.html">Student savings</a> · <a href="{root}passes-and-permits.html">Passes and permits</a> · <a href="{root}about.html">About</a> · <a href="{root}privacy.html">Privacy</a> · <a href="{root}terms.html">Terms</a> · <a href="https://www.instagram.com/piyush_choudhary_21/" target="_blank" rel="noopener">Instagram</a></p>
+FOOT = '''<footer class="foot"><p><a href="{root}">Trip planner</a> · <a href="{root}places/">All 1,000 places</a> · <a href="{root}places/solo-trip-in-india.html">Solo trips</a> · <a href="{root}places/cheapest-hill-stations-in-india.html">Cheap hill stations</a> · <a href="{root}places/offbeat-places-in-india.html">Offbeat places</a> · <a href="{root}student-savings.html">Student savings</a> · <a href="{root}passes-and-permits.html">Passes and permits</a> · <a href="{root}about.html">About</a> · <a href="{root}privacy.html">Privacy</a> · <a href="{root}terms.html">Terms</a> · <a href="https://www.instagram.com/piyush_choudhary_21/" target="_blank" rel="noopener">Instagram</a></p>
 <p class="muted">Prices and timings are typical estimates and change often. Always check before you book or travel.</p></footer>
 </div><script src="{root}assets/config.js"></script><script src="{root}assets/photo.js" defer></script></body></html>
 '''
 
 
 OG = U + 'og-image.png'
+IDEAS = '<section><h2>More trip ideas</h2><p class="links"><a href="solo-trip-in-india.html">Best places for a solo trip in India</a> · <a href="cheapest-hill-stations-in-india.html">Cheapest hill stations in India</a> · <a href="offbeat-places-in-india.html">Offbeat and underrated places in India</a> · <a href="places-to-visit-in-summer-in-india.html">Summer</a> · <a href="places-to-visit-in-monsoon-in-india.html">Monsoon</a> · <a href="places-to-visit-in-winter-in-india.html">Winter</a></p></section>\n'
+NOINDEX_MIN = 5  # country pages with fewer places than this are kept out of Google (too thin)
+def noindex(h): return h.replace('<link rel="canonical"', '<meta name="robots" content="noindex,follow">\n<link rel="canonical"', 1)
+HI = {'Andaman & Nicobar': 'अंडमान और निकोबार', 'Andhra Pradesh': 'आंध्र प्रदेश', 'Arunachal Pradesh': 'अरुणाचल प्रदेश', 'Assam': 'असम', 'Bihar': 'बिहार', 'Chandigarh': 'चंडीगढ़', 'Chhattisgarh': 'छत्तीसगढ़', 'Dadra & Nagar Haveli and Daman & Diu': 'दादरा और नगर हवेली और दमन और दीव', 'Delhi': 'दिल्ली', 'Goa': 'गोवा', 'Gujarat': 'गुजरात', 'Haryana': 'हरियाणा', 'Himachal Pradesh': 'हिमाचल प्रदेश', 'Jammu & Kashmir': 'जम्मू और कश्मीर', 'Jharkhand': 'झारखंड', 'Karnataka': 'कर्नाटक', 'Kerala': 'केरल', 'Ladakh': 'लद्दाख', 'Lakshadweep': 'लक्षद्वीप', 'Madhya Pradesh': 'मध्य प्रदेश', 'Maharashtra': 'महाराष्ट्र', 'Manipur': 'मणिपुर', 'Meghalaya': 'मेघालय', 'Mizoram': 'मिज़ोरम', 'Nagaland': 'नागालैंड', 'Odisha': 'ओडिशा', 'Puducherry': 'पुदुचेरी', 'Punjab': 'पंजाब', 'Rajasthan': 'राजस्थान', 'Sikkim': 'सिक्किम', 'Tamil Nadu': 'तमिलनाडु', 'Telangana': 'तेलंगाना', 'Tripura': 'त्रिपुरा', 'Uttar Pradesh': 'उत्तर प्रदेश', 'Uttarakhand': 'उत्तराखंड', 'West Bengal': 'पश्चिम बंगाल'}
 
 
 def page(p):
     root = '../'
     url = f'{U}places/{p["slug"]}.html'
     ab = p['abroad']
-    title = f'{p["n"]} on a Budget: Best Time, Cost, How to Reach | Kidhar Chale?'
-    if len(title) > 62: title = f'{p["n"]} on a Budget: Best Time, Cost, How to Reach'
-    if len(title) > 62: title = f'{p["n"]} on a Budget: Best Time and Cost'
+    if ab:
+        title = f'{p["n"]} on a Budget: Best Time, Cost, How to Reach | Kidhar Chale?'
+        if len(title) > 62: title = f'{p["n"]} on a Budget: Best Time, Cost, How to Reach'
+        if len(title) > 62: title = f'{p["n"]} on a Budget: Best Time and Cost'
+    else:  # match what people search: "<place> tourist places", "<place> trip plan", "<place> trip budget"
+        title = f'{p["n"]} Tourist Places, Trip Plan & Budget | Kidhar Chale?'
+        if len(title) > 62: title = f'{p["n"]} Tourist Places, Trip Plan & Budget'
+        if len(title) > 62: title = f'{p["n"]} Trip Plan & Budget'
     if len(title) > 62: title = f'{p["n"]} Budget Travel Guide'
     desc = f'{p["why"]} Best time: {months(p["best"])}. {p["reach"]}.'
     if len(desc) < 110: desc += ' ' + ('Daily cost and a sample budget.' if PLANS.get(p['n']) else 'Daily cost and how to plan it.')
@@ -150,13 +159,17 @@ def page(p):
     faq = [(f'When is the best time to visit {p["n"]}?', f'{months(p["best"])}. ' + ('These months have the best weather for a budget trip.' if not ab else 'These months have the best weather; flights are usually cheaper outside school holidays.')),
            (f'How do I reach {p["n"]}?', p['reach'] + '.' if not p['reach'].endswith('.') else p['reach']),
            (f'How much does a trip to {p["n"]} cost?', (f'About {inr(pl["plan"]["sum"])} per person for {len(pl["plan"]["days"])} days from {pl["from"]} on a tight budget, with government buses or sleeper trains, dorm beds and local food. ' if pl else '') + 'Daily cost: ' + cost_txt(p['cost'], ab).split(' ', 1)[1] + '. Real trips usually cost 20 to 40 percent more.')]
+    sg = [x for x in SIGHTS if x['c'].lower() == p['n'].lower()]
+    if sg and not ab:
+        top = [x['n'] for x in sg][:6]
+        faq.insert(1, (f'What are the main tourist places in {p["n"]}?', ('The main sights are ' + ', '.join(top[:-1]) + ' and ' + top[-1] if len(top) > 1 else 'The main sight is ' + top[0]) + '. Timings and entry fees for each are listed on this page.'))
     v = VISA.get(CODE.get(p['state'], ''))
     if ab and v: faq.append((f'Do Indians need a visa for {p["state"]}?', f'{VCAT[v[0]]}. {v[1]} Checked November 2026; rules change often, so confirm on the official site before you book.'))
     ld['@graph'].append({'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]})
     h = HEAD.format(og=OG, title=E(title), desc=E(desc), url=url, U=U, root=root, ld=json.dumps(ld, ensure_ascii=False))
     h += f'<nav class="crumbs" aria-label="Breadcrumb"><a href="{root}places/">Places</a> › <a href="{p["ss"]}.html">{E(p["state"])}</a> › <span>{E(p["n"])}</span></nav>\n<main>\n'
     h += f'<div class="kc-ph kc-ph-wait" data-ph="{E(p["n"])}|{E(p["state"])}" aria-hidden="true"></div>\n'
-    h += f'<h1>{E(p["n"])}</h1>{byline(root)}<p class="lede">{E(p["why"])}</p>\n'
+    h += f'<h1>{E(p["n"])}{"" if ab else " trip plan and budget"}</h1>{byline(root)}<p class="lede">{E(p["why"])}</p>\n'
     h += '<p class="tags">' + ''.join(f'<span>{TAGE.get(t, "")} {TAG[t]}</span>' for t in p['tags'] if t in TAG) + (f'<span>🌏 {E(p["state"])}</span>' if ab else f'<span>📍 {E(p["state"])}</span>') + '</p>\n'
     h += '<section class="card facts"><dl>'
     h += f'<div><dt>Best time</dt><dd>{months(p["best"])}</dd></div>'
@@ -164,9 +177,8 @@ def page(p):
     h += f'<div><dt>Daily cost</dt><dd>{cost_txt(p["cost"], ab)}</dd></div>'
     if c: h += f'<div><dt>On the map</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query={c[0]},{c[1]}" target="_blank" rel="noopener">Google Maps</a> · <a href="https://www.openstreetmap.org/?mlat={c[0]}&amp;mlon={c[1]}#map=11/{c[0]}/{c[1]}" target="_blank" rel="noopener">OpenStreetMap</a></dd></div>'
     h += '</dl><div class="kc-real" data-place="' + E(p['n']) + '"></div></section>\n'
-    sg = [x for x in SIGHTS if x['c'].lower() == p['n'].lower()]
     if sg and not ab:
-        h += f'<section class="card"><h2>What to see in {E(p["n"])}</h2><ul class="sights">' + ''.join(
+        h += f'<section class="card"><h2>Tourist places in {E(p["n"])}</h2><ul class="sights">' + ''.join(
             f'<li><b>{E(x["n"])}</b>' + (f' <span>{E(tt_txt(x.get("t")))}</span>' if tt_txt(x.get('t')) else '') + (f'<small>{E(fee_txt(x.get("fee")))}</small>' if fee_txt(x.get('fee')) else '') + '</li>' for x in sg) + '</ul><p class="muted">Timings and fees are the latest we checked; they change, so confirm at the gate or on the official site.</p></section>\n'
     k = p['n'].lower()
     arr = [x for x in [('By train', STN.get(k)), ('By bus', BUSS.get(k))] if x[1]]
@@ -194,14 +206,21 @@ def page(p):
     w = p['n'].replace(' ', '_')
     h += f'<section><h2>Read more</h2><p class="links"><a href="https://en.wikipedia.org/w/index.php?search={E(p["n"])}+{E(p["state"])}" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://en.wikivoyage.org/w/index.php?search={E(p["n"])}" target="_blank" rel="noopener">Wikivoyage</a> · <a href="https://www.google.com/search?q={E(p["n"])}+{E(p["state"])}&amp;tbm=isch" target="_blank" rel="noopener">Photos</a></p></section>\n'
     h += '</main>\n' + FOOT.format(root=root)
+    if ab: h = noindex(h)
     return h
 
 
 def state_page(state, lst):
     root = '../'; ss = slug(state) + '-places'; ab = lst[0]['abroad']
     url = f'{U}places/{ss}.html'
-    title = f'{len(lst)} Budget Places to Visit in {state} | Kidhar Chale?'
-    if len(title) > 62: title = f'{len(lst)} Budget Places to Visit in {state}'
+    if ab:
+        title = f'{len(lst)} Budget Places to Visit in {state} | Kidhar Chale?'
+        if len(title) > 62: title = f'{len(lst)} Budget Places to Visit in {state}'
+    else:  # people search "<state> tourist places"
+        title = f'{state} Tourist Places: {len(lst)} Budget Places to Visit | Kidhar Chale?'
+        if len(title) > 62: title = f'{state} Tourist Places: {len(lst)} Budget Places to Visit'
+        if len(title) > 62: title = f'{state} Tourist Places on a Budget'
+        if len(title) > 62: title = f'{state} on a Budget'
     desc = f'{len(lst)} places in {state} for budget travellers, with the best time to go, how to reach and daily cost: ' + ', '.join(p['n'] for p in lst[:6]) + ' and more.'
     if len(desc) > 158: desc = desc[:155].rsplit(' ', 1)[0] + '…'
     ld = {'@context': 'https://schema.org', '@graph': [{'@type': 'ItemList', 'name': f'Places to visit in {state}', 'itemListElement': [
@@ -211,7 +230,8 @@ def state_page(state, lst):
     h = HEAD.format(og=f'{U}places/og/{ss}.png', title=E(title), desc=E(desc), url=url, U=U, root=root, ld=json.dumps(ld, ensure_ascii=False))
     h += f'<nav class="crumbs" aria-label="Breadcrumb"><a href="{root}places/">Places</a> › <span>{E(state)}</span></nav>\n<main>\n'
     si = STATEINFO.get(state)
-    h += f'<h1>Budget places in {E(state)}</h1>{byline(root)}<p class="lede">{E(si["intro"]) + " " if si else ""}{len(lst)} places picked for students and budget travellers, sorted with the cheapest first.</p>\n'
+    h += (f'<h1>Budget places in {E(state)}</h1>' if ab else f'<h1>Tourist places in {E(state)} on a budget</h1>') + byline(root) + f'<p class="lede">{E(si["intro"]) + " " if si else ""}{len(lst)} places picked for students and budget travellers, sorted with the cheapest first.</p>\n'
+    if state in HI: h += f'<p class="muted" lang="hi">{E(HI[state])} में घूमने की जगह · {E(state)} me ghumne ki jagah</p>\n'
     mc = defaultdict(int)
     for q in lst:
         for part in q['best'].split(','):
@@ -229,6 +249,7 @@ def state_page(state, lst):
     for p in sorted(lst, key=lambda x: (x['cost'], x['n'])):
         h += f'<li><a href="{p["slug"]}.html"><b>{E(p["n"])}</b><span>{E(p["why"])}</span><small>Best {months(p["best"])} · {"₹" * p["cost"]}</small></a></li>'
     h += '</ul>\n</main>\n' + FOOT.format(root=root)
+    if ab and len(lst) < NOINDEX_MIN: h = noindex(h)
     return h
 
 
@@ -243,17 +264,18 @@ def li_place(q, extra=''):
 def month_page(m):
     name = MONTHS_FULL[m - 1]; sl = f'best-places-in-{name.lower()}'; url = f'{U}places/{sl}.html'
     ind = [q for q in P if not q['abroad'] and in_month(q['best'], m)]; abr = [q for q in P if q['abroad'] and in_month(q['best'], m)]
-    title = f'Budget Places to Visit in {name} in India | Kidhar Chale?'
+    title = f'Best Places to Visit in {name} in India on a Budget'
     desc = f'{len(ind)} places in India that are at their best in {name}, cheapest first, with how to reach and daily cost. Plus {len(abr)} budget trips abroad.'
     ld = {'@context': 'https://schema.org', '@graph': [{'@type': 'ItemList', 'name': f'Budget places to visit in {name}', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': f'{U}places/{q["slug"]}.html', 'name': q['n']} for i, q in enumerate(sorted(ind, key=lambda x: (x['cost'], x['n']))[:50])]},
         {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Kidhar Chale?', 'item': U}, {'@type': 'ListItem', 'position': 2, 'name': 'Places', 'item': U + 'places/'}, {'@type': 'ListItem', 'position': 3, 'name': name, 'item': url}]}, webpage(url, title, 'CollectionPage')]}
     h = HEAD.format(og=OG, title=E(title), desc=E(desc), url=url, U=U, root='../', ld=json.dumps(ld, ensure_ascii=False))
-    h += f'<nav class="crumbs" aria-label="Breadcrumb"><a href="../places/">Places</a> › <span>{name}</span></nav>\n<main>\n<h1>Budget places to visit in {name}</h1>{byline("../")}'
+    h += f'<nav class="crumbs" aria-label="Breadcrumb"><a href="../places/">Places</a> › <span>{name}</span></nav>\n<main>\n<h1>Best places to visit in {name} in India</h1>{byline("../")}'
     h += f'<p class="lede">{len(ind)} places in India are at their best in {name}. They are grouped by region and sorted with the cheapest first. "Best" months come from typical weather; check road and pass status before you go.</p>\n'
     groups = defaultdict(list)
     for q in ind: groups[q['reg']].append(q)
     for reg in ['N', 'NE', 'E', 'W', 'S', 'C', 'I']:
         if groups.get(reg): h += f'<section><h2>{REGN[reg]} <small>{len(groups[reg])}</small></h2><ul class="near grid">' + ''.join(li_place(q) for q in sorted(groups[reg], key=lambda x: (x['cost'], x['n']))) + '</ul></section>\n'
+    h += IDEAS
     if abr: h += f'<section><h2>Abroad in {name} <small>{len(abr)}</small></h2><ul class="near grid">' + ''.join(li_place(q, E(q['state']) + ' · ') for q in sorted(abr, key=lambda x: (x['cost'], x['n']))[:24]) + '</ul></section>\n'
     h += '<section><h2>Other months</h2><p class="links">' + ' · '.join(f'<a href="best-places-in-{x.lower()}.html">{x}</a>' for x in MONTHS_FULL if x != name) + '</p></section>\n'
     h += '</main>\n' + FOOT.format(root='../')
@@ -269,26 +291,27 @@ def weekend_page(city):
         d = km(c, CO[q['n']]); road = d * (1.4 if hills(q) else 1.2)
         if 40 <= road <= 420: rows.append((road, road / (30 if hills(q) else 45), q))
     rows.sort(key=lambda x: (x[2]['cost'], x[0]))
-    title = f'Weekend Trips from {city} on a Budget | Kidhar Chale?'
+    title = f'Weekend Getaways from {city} on a Budget ({len(rows)} Places)'
     desc = f'{len(rows)} budget weekend trips within about 400 km of {city}, with road distance, travel time, best months and daily cost. Plan any of them free.'
     ld = {'@context': 'https://schema.org', '@graph': [{'@type': 'ItemList', 'name': f'Weekend trips from {city}', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': f'{U}places/{q["slug"]}.html', 'name': q['n']} for i, (_, _, q) in enumerate(rows[:50])]},
         {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Kidhar Chale?', 'item': U}, {'@type': 'ListItem', 'position': 2, 'name': 'Places', 'item': U + 'places/'}, {'@type': 'ListItem', 'position': 3, 'name': f'Weekend trips from {city}', 'item': url}]}, webpage(url, title, 'CollectionPage')]}
     h = HEAD.format(og=OG, title=E(title), desc=E(desc), url=url, U=U, root='../', ld=json.dumps(ld, ensure_ascii=False))
-    h += f'<nav class="crumbs" aria-label="Breadcrumb"><a href="../places/">Places</a> › <span>Weekend trips from {E(city)}</span></nav>\n<main>\n<h1>Weekend trips from {E(city)} on a budget</h1>{byline("../")}'
+    h += f'<nav class="crumbs" aria-label="Breadcrumb"><a href="../places/">Places</a> › <span>Weekend trips from {E(city)}</span></nav>\n<main>\n<h1>Weekend getaways from {E(city)} on a budget</h1>{byline("../")}'
     h += f'<p class="lede">{len(rows)} places within about 400 km by road, cheapest first. Distances and times are estimates for the road; mountain roads are slower. Tap "Plan" to get buses, trains, beds and a day-by-day budget from {E(city)}.</p>\n<ul class="near grid">'
     for road, hrs, q in rows:
         h += f'<li><a href="{q["slug"]}.html"><b>{E(q["n"])}</b><span>{E(q["why"])}</span><small>~{round(road / 10) * 10} km · ~{max(1, round(hrs * 2) / 2):g} h · best {months(q["best"])} · {"₹" * q["cost"]}</small></a> <a class="plan-s" href="../?from={E(city)}&amp;to={E(q["n"])}&amp;days=2#plan">Plan</a></li>'
-    h += '</ul>\n<section><h2>Weekend trips from other cities</h2><p class="links">' + ' · '.join(f'<a href="weekend-trips-from-{slug(x)}.html">{x}</a>' for x in WEEKEND_FROM if x != city) + '</p></section>\n'
+    h += '</ul>\n' + IDEAS + '<section><h2>Weekend trips from other cities</h2><p class="links">' + ' · '.join(f'<a href="weekend-trips-from-{slug(x)}.html">{x}</a>' for x in WEEKEND_FROM if x != city) + '</p></section>\n'
     h += '</main>\n' + FOOT.format(root='../')
     return sl, h
 def index_page():
     root = '../'; url = f'{U}places/'
-    title = '1,000 Budget Travel Guides for India and Abroad | Kidhar Chale?'
+    title = '1,000 Budget Travel Guides: India and Abroad | Kidhar Chale?'
     desc = 'Every place on Kidhar Chale?: 643 in India and 357 abroad, with the best time to go, how to reach and daily cost, grouped by state and country.'
     ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'All places', 'url': url}
     h = HEAD.format(og=OG, title=E(title), desc=E(desc), url=url, U=U, root=root, ld=json.dumps(ld))
     h += '<main>\n<h1>All 1,000 places</h1><p class="lede">643 places in India and 357 abroad. Pick a state or country, a month, or a weekend trip from your city.</p>\n'
     h += '<section><h2>Where to go by month</h2><p class="links">' + ' · '.join(f'<a href="best-places-in-{x.lower()}.html">{x}</a>' for x in MONTHS_FULL) + '</p></section>\n'
+    h += IDEAS
     h += '<section><h2>Weekend trips from your city</h2><p class="links">' + ' · '.join(f'<a href="weekend-trips-from-{slug(x)}.html">{x}</a>' for x in WEEKEND_FROM) + '</p></section>\n'
     groups = defaultdict(list)
     for st, lst in by_state.items(): groups[state_reg[st]].append((st, lst))
@@ -299,6 +322,70 @@ def index_page():
     h += '</main>\n' + FOOT.format(root=root)
     return h
 
+
+
+# Topic hubs: built from the same place data, aimed at low-competition searches found in keyword research (Dec 2026)
+METROS = {'Delhi', 'Old Delhi', 'Mumbai', 'Pune', 'Bengaluru', 'Chennai', 'Malana'}
+def topic_page(sl, title, h1, desc, lede, items, faq, tips=None, crumb=None):
+    url = f'{U}places/{sl}.html'
+    items = sorted(items, key=lambda x: (x['cost'], x['n']))
+    ld = {'@context': 'https://schema.org', '@graph': [{'@type': 'ItemList', 'name': h1, 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': f'{U}places/{q["slug"]}.html', 'name': q['n']} for i, q in enumerate(items[:50])]},
+        {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Kidhar Chale?', 'item': U}, {'@type': 'ListItem', 'position': 2, 'name': 'Places', 'item': U + 'places/'}, {'@type': 'ListItem', 'position': 3, 'name': crumb or h1, 'item': url}]},
+        webpage(url, title, 'CollectionPage'),
+        {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}]}
+    h = HEAD.format(og=OG, title=E(title), desc=E(desc), url=url, U=U, root='../', ld=json.dumps(ld, ensure_ascii=False))
+    h += f'<nav class="crumbs" aria-label="Breadcrumb"><a href="../places/">Places</a> › <span>{E(crumb or h1)}</span></nav>\n<main>\n<h1>{E(h1)}</h1>{byline("../")}<p class="lede">{E(lede)}</p>\n'
+    if tips: h += '<section class="card"><h2>' + E(tips[0]) + '</h2><ul>' + ''.join(f'<li>{t}</li>' for t in tips[1]) + '</ul></section>\n'
+    groups = defaultdict(list)
+    for q in items: groups[q['reg']].append(q)
+    for reg in ['N', 'NE', 'E', 'W', 'S', 'C', 'I']:
+        if groups.get(reg): h += f'<section><h2>{REGN[reg]} <small>{len(groups[reg])}</small></h2><ul class="near grid">' + ''.join(li_place(q, E(q['state']) + ' · ') for q in groups[reg]) + '</ul></section>\n'
+    h += '<section class="faq"><h2>Quick answers</h2>' + ''.join(f'<h3>{E(q)}</h3><p>{E(a)}</p>' for q, a in faq) + '</section>\n'
+    h += IDEAS.replace(f'<a href="{sl}.html">', '<a aria-current="page" href="' + sl + '.html">')
+    h += '<section><h2>Where to go by month</h2><p class="links">' + ' · '.join(f'<a href="best-places-in-{x.lower()}.html">{x}</a>' for x in MONTHS_FULL) + '</p></section>\n'
+    h += '</main>\n' + FOOT.format(root='../')
+    return sl, h
+def topics():
+    IN = [q for q in P if not q['abroad']]
+    out_ = []
+    solo = [q for q in IN if 'k' in q['tags'] and q['n'] not in METROS]
+    ch = [q['n'] for q in sorted(solo, key=lambda x: (x['cost'], x['n']))[:5]]
+    out_.append(topic_page('solo-trip-in-india', 'Best Places for a Solo Trip in India on a Budget', 'Best places for a solo trip in India',
+        f'{len(solo)} budget places in India that are easy for a first solo trip: backpacker towns with hostel dorms, cheap food and other travellers. Cost, best time, how to reach.',
+        f'These {len(solo)} places are busy backpacker towns: plenty of hostel dorms, cheap food, buses or trains that run every day, and lots of other people travelling alone. Cheapest first.',
+        solo,
+        [('Which places in India are good for a first solo trip?', 'Towns with lots of other backpackers and hostel dorms are the easiest: ' + ', '.join(ch) + ' are among the cheapest on this list.'),
+         ('How much does a solo trip in India cost?', 'On a tight budget with dorm beds, government buses or sleeper trains and local food, many of these places work out to roughly ₹1,000–2,000 a day. Open any place for a sample budget from a nearby city.'),
+         ('What is the emergency number in India?', '112 is the single emergency number for police, fire and ambulance across India.')],
+        ('Tips for travelling alone', ['Book a dorm bed in a hostel for the first night so you arrive with somewhere to go.', 'Try to reach a new town in daylight, and share your live location with someone at home.', 'Keep a photo of your ID on your phone and a paper copy in your bag; some areas also need a permit (see <a href="../passes-and-permits.html">passes and permits</a>).', 'Save 112, the all-India emergency number.', 'Use <a href="../#plan">the planner</a> to see buses, trains, beds and the total cost before you go.']),
+        'Solo trips'))
+    hill = [q for q in IN if 'm' in q['tags'] and q['cost'] <= 2]
+    out_.append(topic_page('cheapest-hill-stations-in-india', 'Cheapest Hill Stations in India: Budget Mountain Trips', 'Cheapest hill stations in India',
+        f'{len(hill)} hill stations and mountain towns in India for a cheap trip, sorted cheapest first, with best months, how to reach and daily cost.',
+        f'{len(hill)} hill stations and mountain towns, sorted with the cheapest first (₹ = dorms, buses and dhabas). Check road and pass status before you go in winter and the monsoon.',
+        hill,
+        [('Which is the cheapest hill station in India?', 'The cheapest are the ones you can reach by government bus and where dorms or homestays are common: ' + ', '.join(q['n'] for q in sorted(hill, key=lambda x: (x['cost'], x['n']))[:5]) + ' are among the cheapest on this list.'),
+         ('When should I go to a hill station on a budget?', 'Outside May–June and long weekends, when rooms are cheaper. Many high places are snowbound or have closed passes in winter, so check the best months on each page.')], None, 'Cheap hill stations'))
+    off = [q for q in IN if 'u' in q['tags']]
+    out_.append(topic_page('offbeat-places-in-india', 'Offbeat and Underrated Places in India on a Budget', 'Offbeat and underrated places in India',
+        f'{len(off)} offbeat, underrated places in India away from the crowds, with best time, how to reach and daily cost. Cheapest first, grouped by region.',
+        f'{len(off)} places most travellers skip, grouped by region and sorted with the cheapest first. Many are remote: buses can be few, so plan the last leg before you go.',
+        off,
+        [('What are some underrated places in India?', 'A few from this list: ' + ', '.join(q['n'] for q in sorted(off, key=lambda x: (x['cost'], x['n']))[:6]) + '.'),
+         ('Are offbeat places more expensive?', 'Daily costs are often lower, but getting there can take longer and may need a shared jeep or taxi for the last part.')], None, 'Offbeat places'))
+    seasons = [('summer', 'Summer', [4, 5, 6], 'April to June', 'Plains get very hot from April to June, so this list leans to the hills, the Northeast and high valleys that open for the season.'),
+               ('monsoon', 'Monsoon', [7, 8, 9], 'July to September', 'From July to September rain closes some mountain roads and beaches, but waterfalls, the Western Ghats and rain-shadow places like Ladakh and Spiti are at their best.'),
+               ('winter', 'Winter', [12, 1, 2], 'December to February', 'From December to February the desert, the plains, the beaches and the south are pleasant, while many high places are snowbound.')]
+    for key, nm, ms, span, intro in seasons:
+        lst = [q for q in IN if sum(in_month(q['best'], m) for m in ms) >= 2]
+        out_.append(topic_page(f'places-to-visit-in-{key}-in-india', f'Places to Visit in {nm} in India on a Budget', f'Places to visit in {key} in India',
+            f'{len(lst)} budget places in India that are at their best in {key} ({span}), cheapest first, with how to reach and daily cost.',
+            f'{len(lst)} places in India that are good for at least two of the months from {span}, grouped by region and sorted with the cheapest first. {intro}',
+            lst,
+            [(f'Which are the best places to visit in {key} in India on a budget?', 'Some of the cheapest on this list: ' + ', '.join(q['n'] for q in sorted(lst, key=lambda x: (x['cost'], x['n']))[:6]) + '.'),
+             (f'How are these {key} places chosen?', f'Each place has typical best months from its weather. A place is listed here if at least two of the months from {span} are among them. Check the weather and road status before you go.')],
+            None, f'{nm} trips'))
+    return out_
 
 out = R + 'places/'
 if os.path.isdir(out):
@@ -314,8 +401,9 @@ for m in range(1, 13):
     sl, h = month_page(m); open(out + sl + '.html', 'w').write(h); EXTRA.append(sl)
 for cty in WEEKEND_FROM:
     sl, h = weekend_page(cty); open(out + sl + '.html', 'w').write(h); EXTRA.append(sl)
+for sl, h in topics(): open(out + sl + '.html', 'w').write(h); EXTRA.append(sl)
 # sitemap
-urls = [(U, '1.0', 'weekly'), (U + 'places/', '0.8', 'weekly')] + [(f'{U}places/{slug(st)}-places.html', '0.6', 'monthly') for st in by_state] + [(f'{U}places/{p["slug"]}.html', '0.7', 'monthly') for p in P]
+urls = [(U, '1.0', 'weekly'), (U + 'places/', '0.8', 'weekly')] + [(f'{U}places/{slug(st)}-places.html', '0.6', 'monthly') for st, lst in by_state.items() if not (lst[0]['abroad'] and len(lst) < NOINDEX_MIN)] + [(f'{U}places/{p["slug"]}.html', '0.7', 'monthly') for p in P if not p['abroad']]
 urls += [(f'{U}places/{x}.html', '0.7', 'monthly') for x in EXTRA]
 urls += [(U + x, '0.4', 'monthly') for x in ['student-savings.html', 'passes-and-permits.html', 'about.html']] + [(U + x, '0.2', 'yearly') for x in ['privacy.html', 'terms.html']]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
