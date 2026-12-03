@@ -350,12 +350,14 @@ def topics():
     out_ = []
     solo = [q for q in IN if 'k' in q['tags'] and q['n'] not in METROS]
     ch = [q['n'] for q in sorted(solo, key=lambda x: (x['cost'], x['n']))[:5]]
+    pd = [PLANS[q['n']]['plan']['sum'] / len(PLANS[q['n']]['plan']['days']) for q in solo if q['n'] in PLANS]
+    pd = sorted(pd); pd = [round(pd[0] / 50) * 50, round(pd[-1] / 50) * 50]
     out_.append(topic_page('solo-trip-in-india', 'Best Places for a Solo Trip in India on a Budget', 'Best places for a solo trip in India',
         f'{len(solo)} budget places in India that are easy for a first solo trip: backpacker towns with hostel dorms, cheap food and other travellers. Cost, best time, how to reach.',
         f'These {len(solo)} places are busy backpacker towns: plenty of hostel dorms, cheap food, buses or trains that run every day, and lots of other people travelling alone. Cheapest first.',
         solo,
         [('Which places in India are good for a first solo trip?', 'Towns with lots of other backpackers and hostel dorms are the easiest: ' + ', '.join(ch) + ' are among the cheapest on this list.'),
-         ('How much does a solo trip in India cost?', 'On a tight budget with dorm beds, government buses or sleeper trains and local food, many of these places work out to roughly ₹1,000–2,000 a day. Open any place for a sample budget from a nearby city.'),
+         ('How much does a solo trip in India cost?', f'Our sample budgets for these places, from a nearby city on the tightest budget (dorm beds, government buses or sleeper trains, local food), come to about {inr(min(pd))}–{inr(max(pd))} per person a day, travel included. Real trips usually cost 20 to 40 percent more. Open any place for its sample budget.'),
          ('What is the emergency number in India?', '112 is the single emergency number for police, fire and ambulance across India.')],
         ('Tips for travelling alone', ['Book a dorm bed in a hostel for the first night so you arrive with somewhere to go.', 'Try to reach a new town in daylight, and share your live location with someone at home.', 'Keep a photo of your ID on your phone and a paper copy in your bag; some areas also need a permit (see <a href="../passes-and-permits.html">passes and permits</a>).', 'Save 112, the all-India emergency number.', 'Use <a href="../#plan">the planner</a> to see buses, trains, beds and the total cost before you go.']),
         'Solo trips'))
