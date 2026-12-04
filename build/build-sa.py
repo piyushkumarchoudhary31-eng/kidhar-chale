@@ -1,5 +1,5 @@
 import re,sys
-S='/tmp/claude-0/-home-claude/1d6d6033-5f43-54b1-b899-79f6ed6e4a1f/scratchpad/'
+S='/home/claude/work/'
 p='/home/claude/standalone/index.html';h=open(p).read()
 if '<!--KC-EXTRA-->' in h:
   i=h.find('<!--KC-EXTRA-->');j=h.find('</script>',i)+len('</script>\n');h=h[:i]+h[j:]

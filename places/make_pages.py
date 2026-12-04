@@ -1,11 +1,11 @@
 """Build a static guide page for every place, a page per state/country, a places index, and the sitemap."""
 import json, math, re, unicodedata, html, os, shutil
 from collections import defaultdict
-S = '/tmp/claude-0/-home-claude/1d6d6033-5f43-54b1-b899-79f6ed6e4a1f/scratchpad/'
+S = '/home/claude/work/'
 R = '/home/claude/kidhar-chale/'
 U = 'https://piyushkumarchoudhary31-eng.github.io/kidhar-chale/'
-TODAY = '2026-12-03'
-TODAY_TXT = '3 Dec 2026'
+TODAY = '2026-12-04'
+TODAY_TXT = '4 Dec 2026'
 P = json.load(open(S + 'places.json'))
 CO = {}
 for l in open(S + 'coords.txt'):
@@ -21,14 +21,39 @@ def _tbl(name):
 STN = _tbl('KC_STN'); BUSS = _tbl('KC_BUS')
 BUSS['delhi'] = 'Kashmere Gate ISBT for Himachal, Punjab, J&K and the Uttarakhand hills; Anand Vihar for UP and Kumaon; Sarai Kale Khan or Bikaner House for Rajasthan'
 AUTHOR = {'@type': 'Person', 'name': 'Piyush Choudhary', 'url': 'https://piyushkumarchoudhary31-eng.github.io/kidhar-chale/about.html', 'sameAs': ['https://www.instagram.com/Piyush_Choudhary_21/']}
-def byline(root): return f'<p class="byline">By <a href="{root}about.html">Piyush Choudhary</a> · checked {TODAY_TXT}</p>'
+IG_DM = 'https://ig.me/m/piyush_choudhary_21'
+# Places Piyush has told us he has travelled to (or lived in). Only these get the badge.
+BEEN = {n: '🎒 Piyush has been here' for n in ['Rishikesh', 'Haridwar', 'Jaipur', 'Chittorgarh', 'Bundi', 'Mount Abu', 'Mathura', 'Vrindavan', 'Jaisalmer',
+        'Bikaner', 'Manali', 'Kasol', 'Leh', 'Ajmer', 'Pushkar', 'Chandigarh', 'Vaishno Devi', 'Srinagar', 'Sambhar Lake', 'Osian', 'Ranakpur',
+        'Kumbhalgarh', 'Menal', 'Mussoorie']}
+BEEN.update({'Jodhpur': '🏠 Piyush’s home city', 'Amritsar': '🏠 Piyush has lived here'})
+def byline(root, been=''):
+    b = f' · <a class="been" href="{root}about.html#been">{been}</a>' if been else ''
+    return f'<p class="byline">By <a href="{root}about.html">Piyush Choudhary</a> · updated {TODAY_TXT}{b} · <a href="{root}how-costs-work.html">how I work out costs</a></p>'
+def fixline(root, place):
+    return (f'<p class="fixit">Spotted a wrong price, timing or route? <a class="kc-fix" data-place="{E(place)}" href="{IG_DM}" target="_blank" rel="noopener">Tell me on Instagram</a> '
+            'and I will fix it for the next traveller.</p>')
 def webpage(url, name, typ='WebPage'): return {'@type': typ, '@id': url + '#page', 'url': url, 'name': name, 'inLanguage': 'en-IN', 'dateModified': TODAY, 'author': AUTHOR, 'isPartOf': {'@type': 'WebSite', 'name': 'Kidhar Chale?', 'url': U}}
 def fee_txt(f):
     f = str(f or '')
     return f.split(' · ')[0] if f else ''
+def _clock(x):
+    h, m = map(int, x.split(':')); ap = 'am' if h < 12 or h == 24 else 'pm'; h12 = h % 12 or 12
+    return f'{h12}{":%02d" % m if m else ""} {ap}'
+def _dur(mins):
+    h, m = divmod(abs(mins), 60)
+    if not h: return f'{m} min'
+    return (f'{h}' + ('½' if m == 30 else '') + (' hr' if h == 1 and m != 30 else ' hrs')) if m in (0, 30) else f'{h} hr {m} min'
+def _sun(x):
+    m = re.fullmatch(r'(sr|ss)([+-]\d+)?', x); base = 'sunrise' if m.group(1) == 'sr' else 'sunset'; off = int(m.group(2) or 0)
+    return base if not off else f'{_dur(off)} {"before" if off < 0 else "after"} {base}'
 def tt_txt(t):
     try:
-        a = t[0]; return f'{a[0]}–{a[1]}'.replace('ss', 'sunset').replace('sr', 'sunrise')
+        a, b = t[0]
+        if (a, b) == ('00:00', '24:00'): return 'Open 24 hours'
+        if (a, b) == ('sr', 'ss'): return 'Sunrise to sunset'
+        f = lambda x: _sun(x) if x[:2] in ('sr', 'ss') else _clock(x)
+        return f'{f(a)} to {f(b)}'
     except Exception: return ''
 PLANS = {x['n']: x for x in json.load(open(S + 'pages/plans.json')) if 'plan' in x}
 MS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -115,9 +140,9 @@ HEAD = '''<!doctype html>
 </head><body><div class="wrap">
 <header class="top"><a class="brand" href="{root}"><i>?</i><span>Kidhar Chale<b>?</b></span></a><a class="cta-s" href="{root}#plan">Plan a trip</a></header>
 '''
-FOOT = '''<footer class="foot"><p><a href="{root}">Trip planner</a> · <a href="{root}places/">All 1,000 places</a> · <a href="{root}places/solo-trip-in-india.html">Solo trips</a> · <a href="{root}places/cheapest-hill-stations-in-india.html">Cheap hill stations</a> · <a href="{root}places/offbeat-places-in-india.html">Offbeat places</a> · <a href="{root}student-savings.html">Student savings</a> · <a href="{root}passes-and-permits.html">Passes and permits</a> · <a href="{root}about.html">About</a> · <a href="{root}privacy.html">Privacy</a> · <a href="{root}terms.html">Terms</a> · <a href="https://www.instagram.com/piyush_choudhary_21/" target="_blank" rel="noopener">Instagram</a></p>
+FOOT = '''<footer class="foot"><p><a href="{root}">Trip planner</a> · <a href="{root}places/">All 1,000 places</a> · <a href="{root}places/solo-trip-in-india.html">Solo trips</a> · <a href="{root}places/cheapest-hill-stations-in-india.html">Cheap hill stations</a> · <a href="{root}places/offbeat-places-in-india.html">Offbeat places</a> · <a href="{root}student-savings.html">Student savings</a> · <a href="{root}passes-and-permits.html">Passes and permits</a> · <a href="{root}about.html">About</a> · <a href="{root}how-costs-work.html">How costs work</a> · <a href="{root}privacy.html">Privacy</a> · <a href="{root}terms.html">Terms</a> · <a href="https://www.instagram.com/piyush_choudhary_21/" target="_blank" rel="noopener">Instagram</a></p>
 <p class="muted">Prices and timings are typical estimates and change often. Always check before you book or travel.</p></footer>
-</div><script src="{root}assets/config.js"></script><script src="{root}assets/photo.js" defer></script></body></html>
+</div><script src="{root}assets/config.js"></script><script src="{root}assets/photo.js" defer></script><script src="{root}assets/fix.js" defer></script></body></html>
 '''
 
 
@@ -158,7 +183,7 @@ def page(p):
     pl = PLANS.get(p['n'])
     faq = [(f'When is the best time to visit {p["n"]}?', f'{months(p["best"])}. ' + ('These months have the best weather for a budget trip.' if not ab else 'These months have the best weather; flights are usually cheaper outside school holidays.')),
            (f'How do I reach {p["n"]}?', p['reach'] + '.' if not p['reach'].endswith('.') else p['reach']),
-           (f'How much does a trip to {p["n"]} cost?', (f'About {inr(pl["plan"]["sum"])} per person for {len(pl["plan"]["days"])} days from {pl["from"]} on a tight budget, with government buses or sleeper trains, dorm beds and local food. ' if pl else '') + 'Daily cost: ' + cost_txt(p['cost'], ab).split(' ', 1)[1] + '. Real trips usually cost 20 to 40 percent more.')]
+           (f'How much does a trip to {p["n"]} cost?', (f'About {inr(pl["plan"]["sum"])} per person for {len(pl["plan"]["days"])} days from {pl["from"]} on a tight budget, with government buses or sleeper trains, dorm beds and local food. ' if pl else '') + 'Day to day it is ' + (lambda t: t[0].lower() + t[1:])(cost_txt(p['cost'], ab).split(' ', 1)[1]) + '. Real trips usually cost 20 to 40 percent more.')]
     sg = [x for x in SIGHTS if x['c'].lower() == p['n'].lower()]
     if sg and not ab:
         top = [x['n'] for x in sg][:6]
@@ -169,7 +194,7 @@ def page(p):
     h = HEAD.format(og=OG, title=E(title), desc=E(desc), url=url, U=U, root=root, ld=json.dumps(ld, ensure_ascii=False))
     h += f'<nav class="crumbs" aria-label="Breadcrumb"><a href="{root}places/">Places</a> › <a href="{p["ss"]}.html">{E(p["state"])}</a> › <span>{E(p["n"])}</span></nav>\n<main>\n'
     h += f'<div class="kc-ph kc-ph-wait" data-ph="{E(p["n"])}|{E(p["state"])}" aria-hidden="true"></div>\n'
-    h += f'<h1>{E(p["n"])}{"" if ab else " trip plan and budget"}</h1>{byline(root)}<p class="lede">{E(p["why"])}</p>\n'
+    h += f'<h1>{E(p["n"])}{"" if ab else " trip plan and budget"}</h1>{byline(root, BEEN.get(p["n"], "") if not ab else "")}<p class="lede">{E(p["why"])}</p>\n'
     h += '<p class="tags">' + ''.join(f'<span>{TAGE.get(t, "")} {TAG[t]}</span>' for t in p['tags'] if t in TAG) + (f'<span>🌏 {E(p["state"])}</span>' if ab else f'<span>📍 {E(p["state"])}</span>') + '</p>\n'
     h += '<section class="card facts"><dl>'
     h += f'<div><dt>Best time</dt><dd>{months(p["best"])}</dd></div>'
@@ -179,7 +204,7 @@ def page(p):
     h += '</dl><div class="kc-real" data-place="' + E(p['n']) + '"></div></section>\n'
     if sg and not ab:
         h += f'<section class="card"><h2>Tourist places in {E(p["n"])}</h2><ul class="sights">' + ''.join(
-            f'<li><b>{E(x["n"])}</b>' + (f' <span>{E(tt_txt(x.get("t")))}</span>' if tt_txt(x.get('t')) else '') + (f'<small>{E(fee_txt(x.get("fee")))}</small>' if fee_txt(x.get('fee')) else '') + '</li>' for x in sg) + '</ul><p class="muted">Timings and fees are the latest we checked; they change, so confirm at the gate or on the official site.</p></section>\n'
+            f'<li><b>{E(x["n"])}</b>' + (f' <span>{E(tt_txt(x.get("t")))}</span>' if tt_txt(x.get('t')) else '') + (f'<small>{E(fee_txt(x.get("fee")))}</small>' if fee_txt(x.get('fee')) else '') + '</li>' for x in sg) + '</ul><p class="muted">Timings and fees are the latest we have. They change, so confirm at the gate or on the official site.</p></section>\n'
     k = p['n'].lower()
     arr = [x for x in [('By train', STN.get(k)), ('By bus', BUSS.get(k))] if x[1]]
     if arr and not ab:
@@ -188,12 +213,13 @@ def page(p):
         d = pl['plan']['days']; n = len(d)
         h += f'<section class="card"><h2>Sample budget from {E(pl["from"])}</h2>'
         h += f'<p class="big">about {inr(pl["plan"]["sum"])} <small>per person, {n} days</small></p>'
-        h += '<p>Built by our planner for a tight budget: government buses or sleeper trains, dorm beds and local food. Real trips usually cost 20 to 40 percent more, and travel times on mountain roads can be much longer.</p>'
+        h += '<p>Worked out by the site’s planner for a tight budget: government buses or sleeper trains, dorm beds and local food. Real trips usually cost 20 to 40 percent more, and travel times on mountain roads can be much longer.</p>'
         h += '<ol class="outline">' + ''.join(f'<li><b>Day {x["day"]}</b> {E(x["city"])}{(" · sleep in " + E(x["stay"]["city"])) if x["stay"].get("price") else ""}</li>' for x in d) + '</ol>'
         h += f'<p><a class="btn" href="{root}?to={E(p["n"])}&amp;from={E(pl["from"])}&amp;days={n}#plan">Make the full day-by-day plan</a> <a class="btn alt" href="{root}?to={E(p["n"])}#plan">Plan from my city</a></p></section>\n'
     else:
-        h += f'<section class="card"><h2>Plan this trip</h2><p>Make a day-by-day plan with buses, trains, beds and real costs, starting from your city.</p><p><a class="btn" href="{root}?to={E(p["n"])}#plan">Plan a trip to {E(p["n"])}</a></p></section>\n'
+        h += f'<section class="card"><h2>Plan this trip</h2><p>Make a day-by-day plan with buses, trains, beds and estimated costs, starting from your city.</p><p><a class="btn" href="{root}?to={E(p["n"])}#plan">Plan a trip to {E(p["n"])}</a></p></section>\n'
     h += '<section class="faq"><h2>Quick answers</h2>' + ''.join(f'<h3>{E(q)}</h3><p>{E(a)}</p>' for q, a in faq) + '</section>\n'
+    h += fixline(root, p['n']) + '\n'
     # nearby
     if c:
         near = sorted([(km(c, CO[q['n']]), q) for q in P if q is not p and q['n'] in CO], key=lambda x: x[0])
@@ -407,7 +433,7 @@ for sl, h in topics(): open(out + sl + '.html', 'w').write(h); EXTRA.append(sl)
 # sitemap
 urls = [(U, '1.0', 'weekly'), (U + 'places/', '0.8', 'weekly')] + [(f'{U}places/{slug(st)}-places.html', '0.6', 'monthly') for st, lst in by_state.items() if not (lst[0]['abroad'] and len(lst) < NOINDEX_MIN)] + [(f'{U}places/{p["slug"]}.html', '0.7', 'monthly') for p in P if not p['abroad']]
 urls += [(f'{U}places/{x}.html', '0.7', 'monthly') for x in EXTRA]
-urls += [(U + x, '0.4', 'monthly') for x in ['student-savings.html', 'passes-and-permits.html', 'about.html']] + [(U + x, '0.2', 'yearly') for x in ['privacy.html', 'terms.html']]
+urls += [(U + x, '0.4', 'monthly') for x in ['student-savings.html', 'passes-and-permits.html', 'about.html', 'how-costs-work.html']] + [(U + x, '0.2', 'yearly') for x in ['privacy.html', 'terms.html']]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
     f'  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod><changefreq>{f}</changefreq><priority>{pr}</priority></url>\n' for u, pr, f in urls) + '</urlset>\n'
 open(R + 'sitemap.xml', 'w').write(sm)

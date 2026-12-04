@@ -1,6 +1,6 @@
 import asyncio,sys,json
 from playwright.async_api import async_playwright
-B='http://127.0.0.1:8791/kidhar-chale/';O='/tmp/claude-0/-home-claude/1d6d6033-5f43-54b1-b899-79f6ed6e4a1f/scratchpad/routemap/'
+B='http://127.0.0.1:8791/kidhar-chale/';O='/home/claude/work/routemap/'
 WIKI={'laxman jhula':(30.1263,78.3296,'Lakshman Jhula'),'ram jhula':(30.1225,78.3134,'Ram Jhula'),'beatles ashram':(30.1110,78.3110,'Chaurasi Kutia'),'neer garh':(30.1330,78.3390,'Neergarh Waterfall'),'mall road':(30.4598,78.0664,'Mall Road, Mussoorie'),'kempty':(30.4870,78.0230,'Kempty Falls')}
 PLANS={
 'ai':{'title':'Delhi → Rishikesh → Mussoorie','summary':'x','days':[

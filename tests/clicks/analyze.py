@@ -1,5 +1,5 @@
 import json,glob,os,collections,re,sys
-D='/tmp/claude-0/-home-claude/1d6d6033-5f43-54b1-b899-79f6ed6e4a1f/scratchpad/clicks/'
+D='/home/claude/work/clicks/'
 ROOT='/home/claude/kidhar-chale'
 rows=[];cats=collections.Counter();flags=[]
 for f in sorted(glob.glob(D+'*.jsonl')):

@@ -1,6 +1,6 @@
 import asyncio,json
 from playwright.async_api import async_playwright
-O='/tmp/claude-0/-home-claude/1d6d6033-5f43-54b1-b899-79f6ed6e4a1f/scratchpad/seo/t/'
+O='/home/claude/work/seo/t/'
 B='http://127.0.0.1:8791/'
 async def ctx(b,phone,dark=False):
   kw=dict(**b._pw.devices['iPhone 13']) if phone else dict(viewport={'width':1440,'height':900})

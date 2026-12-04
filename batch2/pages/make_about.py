@@ -1,6 +1,6 @@
 import json, sys
-sys.path.insert(0, '/tmp/claude-0/-home-claude/1d6d6033-5f43-54b1-b899-79f6ed6e4a1f/scratchpad/batch2/pages')
-src = open('/tmp/claude-0/-home-claude/1d6d6033-5f43-54b1-b899-79f6ed6e4a1f/scratchpad/batch2/pages/make_info.py').read()
+sys.path.insert(0, '/home/claude/work/batch2/pages')
+src = open('/home/claude/work/batch2/pages/make_info.py').read()
 ns = {}
 exec(src.split('# ---------- student savings ----------')[0], ns)
 head, FOOT, R = ns['head'], ns['FOOT'], ns['R']

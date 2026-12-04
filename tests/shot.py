@@ -1,6 +1,6 @@
 import asyncio,sys,json
 from playwright.async_api import async_playwright
-B='http://127.0.0.1:8791/kidhar-chale/';O='/tmp/claude-0/-home-claude/1d6d6033-5f43-54b1-b899-79f6ed6e4a1f/scratchpad/routemap/'
+B='http://127.0.0.1:8791/kidhar-chale/';O='/home/claude/work/routemap/'
 Q=sys.argv[1] if len(sys.argv)>1 else "{from:'Jodhpur',stops:['Delhi'],nd:5,bud:8000,ppl:1}"
 async def main():
   async with async_playwright() as p:

@@ -1,6 +1,6 @@
 import asyncio
 from playwright.async_api import async_playwright
-O='/tmp/claude-0/-home-claude/1d6d6033-5f43-54b1-b899-79f6ed6e4a1f/scratchpad/motion/'
+O='/home/claude/work/motion/'
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch()

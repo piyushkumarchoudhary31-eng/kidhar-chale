@@ -10,7 +10,7 @@ with sync_playwright() as p:
     pg.fill('#p-from','Jodhpur');pg.fill('#p-to','Jaipur');pg.fill('#p-days','3');
     pg.evaluate("document.getElementById('p-go').scrollIntoView({block:'end'})");pg.tap('#p-go');pg.wait_for_timeout(1500)
     print('err rect',pg.evaluate("JSON.stringify(document.getElementById('p-err').getBoundingClientRect())"),'vh',pg.evaluate('innerHeight'))
-    pg.screenshot(path='/tmp/claude-0/-home-claude/1d6d6033-5f43-54b1-b899-79f6ed6e4a1f/scratchpad/probe/err.png')
+    pg.screenshot(path='/home/claude/work/probe/err.png')
     pg.fill('#p-budget','8000');pg.fill('#p-start','2024-01-05');pg.tap('#p-go');pg.wait_for_timeout(6000)
     print('past date ->',pg.evaluate("document.getElementById('p-err').hidden?'':document.getElementById('p-err').innerText"),'|',pg.evaluate("document.getElementById('p-out').innerText.slice(0,200).replace(/\\s+/g,' ')"))
     b.close()

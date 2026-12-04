@@ -1,6 +1,6 @@
 """Strip the 'looks AI-made' patterns from Kidhar Chale sources (run once on the pre-noai backups)."""
 import re, sys
-S = '/tmp/claude-0/-home-claude/1d6d6033-5f43-54b1-b899-79f6ed6e4a1f/scratchpad/'
+S = '/home/claude/work/'
 BK = S + 'bk/pre-noai/'
 OUT = {'sa-index.html': '/home/claude/standalone/index.html'}
 for n in ['kc-extra.js', 'kc-extra2.js', 'kc-loader.js', 'kc-ai.js', 'kc-ux.js', 'kc-extra.css', 'kc-loader.css', 'kc-ux.css']:

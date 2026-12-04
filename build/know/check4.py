@@ -1,6 +1,6 @@
 import asyncio,json
 from playwright.async_api import async_playwright
-O='/tmp/claude-0/-home-claude/1d6d6033-5f43-54b1-b899-79f6ed6e4a1f/scratchpad/know/'
+O='/home/claude/work/know/'
 OLD={'title':'Jodhpur → Delhi → Jodhpur','summary':'old','meta':{'budget':8000,'people':3},'days':[{'day':1,'city':'Jodhpur → Delhi','items':[{'time':'21:00','what':'Sleeper-class train Jodhpur → Delhi (~10.5 h)','cost':350,'kind':'travel'}],'stay':{'city':'On the train','options':[]}},{'day':2,'city':'Delhi','items':[{'time':'10:30','what':'Explore Delhi: Red Fort, Qutub Minar, Humayun’s Tomb and endless street food.','cost':0,'kind':'sight'}],'stay':{'city':'Delhi','options':[{'name':None,'type':'Dorm bed','area':'Delhi','price':520,'note':''},{'name':None,'type':'Homestay','area':'Delhi','price':900,'note':''}]}},{'day':3,'city':'Delhi → Jodhpur','items':[{'time':'21:00','what':'Sleeper-class train Delhi → Jodhpur (~10.5 h)','cost':350,'kind':'travel'}],'stay':{'city':'On the train','options':[]}}],'tips':[],'verify':[]}
 async def main():
   async with async_playwright() as p:

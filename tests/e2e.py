@@ -1,7 +1,7 @@
 import asyncio,json,urllib.request,sys
 from playwright.async_api import async_playwright
 B='http://127.0.0.1:8791/kidhar-chale/';M='http://127.0.0.1:8792'
-O='/tmp/claude-0/-home-claude/1d6d6033-5f43-54b1-b899-79f6ed6e4a1f/scratchpad/acct/t/'
+O='/home/claude/work/acct/t/'
 import os;os.makedirs(O,exist_ok=True)
 CFG="window.KC_CONFIG={api:'https://script.google.com/macros/s/TESTID/exec',ga:'',aff:{booking:'',agoda:''}};"
 def code():return json.loads(urllib.request.urlopen(M+'/outbox').read())[-1]['subject'][:6]

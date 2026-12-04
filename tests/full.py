@@ -2,7 +2,7 @@
 import asyncio,json,sys,urllib.request,time
 from playwright.async_api import async_playwright
 B='http://127.0.0.1:8791/kidhar-chale/';M='http://127.0.0.1:8792'
-O='/tmp/claude-0/-home-claude/1d6d6033-5f43-54b1-b899-79f6ed6e4a1f/scratchpad/qa/t/'
+O='/home/claude/work/qa/t/'
 ON='--on' in sys.argv
 CFG="window.KC_CONFIG={api:'https://script.google.com/macros/s/TESTID/exec',ga:'G-TEST123',aff:{booking:'1234',agoda:'5678'}};" if ON else None
 INIT="""try{localStorage.setItem('bg_toured','true')}catch(e){}

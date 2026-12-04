@@ -1,6 +1,6 @@
 import re,unicodedata
 from collections import Counter,defaultdict
-S='/tmp/claude-0/-home-claude/1d6d6033-5f43-54b1-b899-79f6ed6e4a1f/scratchpad/'
+S='/home/claude/work/'
 def norm(x):return re.sub(r'[^a-z0-9 ]','',unicodedata.normalize('NFD',x.lower()).encode('ascii','ignore').decode())
 old=[l.rstrip('\n').split('|') for l in open(S+'places.txt') if l.strip()]
 co={norm(l.split('|')[0]):l.strip().split('|') for l in open(S+'coords.txt') if l.strip()}

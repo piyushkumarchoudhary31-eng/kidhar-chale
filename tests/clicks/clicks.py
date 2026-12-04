@@ -2,7 +2,7 @@ import asyncio,json,sys,time
 from playwright.async_api import async_playwright
 B='http://127.0.0.1:8791/kidhar-chale/'
 STATE,DEV=sys.argv[1],sys.argv[2]
-OUT=f'/tmp/claude-0/-home-claude/1d6d6033-5f43-54b1-b899-79f6ed6e4a1f/scratchpad/clicks/{DEV}-{STATE}.jsonl'
+OUT=f'/home/claude/work/clicks/{DEV}-{STATE}.jsonl'
 SETUP={
  'explore':"bgShow('explore')",
  'plan-pick':"bgShow('plan')",

@@ -419,7 +419,7 @@ window.kcPhoto=(()=>{
   const card=document.createElement('div');card.className='card kc-finder';card.id='kc-finder';
   const chips=(name,vals,cur,fmt)=>vals.map(v=>`<button type="button" class="kc-chip" data-${name}="${v}" aria-pressed="${+cur===v}">${fmt(v)}</button>`).join('');
   const inr=n=>'₹'+Number(n).toLocaleString('en-IN');
-  card.innerHTML=`<h2>💸 Trips under ${inr(st.bud)}</h2><p class="sub">Pick your city, budget and days. We show trips that fit, with real costs.</p>
+  card.innerHTML=`<h2>💸 Trips under ${inr(st.bud)}</h2><p class="sub">Pick your city, budget and days. We show trips that fit, with estimated costs.</p>
    <label class="kc-fl">From<input id="kf-from" list="kf-cities" placeholder="Your city, e.g. Delhi" autocomplete="off" value="${(st.from||'').replace(/"/g,'&quot;')}"></label><datalist id="kf-cities">${CITIES.map(c=>`<option value="${c}">`).join('')}</datalist>
    <p class="kc-fl">Budget per person</p><div class="kc-chips" id="kf-bud">${chips('b',[3000,5000,8000,12000,20000],st.bud,inr)}</div>
    <p class="kc-fl">Days</p><div class="kc-chips" id="kf-days">${chips('d',[2,3,4,5,7],st.days,v=>v+' days')}</div>
@@ -455,7 +455,10 @@ window.kcPhoto=(()=>{
       if(AFF.agoda&&/(^|\.)agoda\.com$/.test(u.hostname)&&!u.searchParams.has('cid')){u.searchParams.set('cid',AFF.agoda);a.href=u.toString()}}catch(_){}},true);
     ['#v-go','#v-stay'].forEach(id=>{const v=$(id);if(v&&!v.querySelector('.kc-aff'))v.insertAdjacentHTML('beforeend','<p class="kc-aff sub">Some hotel links are partner links. If you book, we may earn a small fee. You pay the same price, and it keeps Kidhar Chale free.</p>')});
   }
-  if(!API)return; /* forms stay hidden until the backend address is set */
+  if(!API){ /* no backend yet: still give people a real way to reach Piyush */
+    const ig='https://ig.me/m/piyush_choudhary_21',foot=$('footer.foot .kc-legal');
+    if(foot&&!foot.querySelector('.kc-ig'))foot.insertAdjacentHTML('beforeend',' · <a class="kc-ig" href="'+ig+'" target="_blank" rel="noopener">Report a mistake</a>');
+    return}
   const post=async(kind,data)=>{const r=await fetch(API,{method:'POST',body:JSON.stringify(Object.assign({kind},data))});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||'failed');return j};
   /* --- a simple sheet that slides up --- */
   function sheet(title,body,onSubmit){const old=$('.kc-sheet');if(old)old.remove();
@@ -512,7 +515,7 @@ window.kcPhoto=(()=>{
 
 /* ===== GUIDES: links to the place guides, student savings, passes and About ===== */
 (()=>{
-  const L=[['places/','🗺 All 1,000 place guides'],['student-savings.html','🎓 Student savings'],['passes-and-permits.html','🏔 Passes and permits'],['about.html','👋 About']];
+  const L=[['places/','🗺 All 1,000 place guides'],['student-savings.html','🎓 Student savings'],['passes-and-permits.html','🏔 Passes and permits'],['about.html','👋 About'],['how-costs-work.html','🧮 How costs work']];
   const fun=document.querySelector('#v-fun');
   if(fun&&!fun.querySelector('.kc-guides')){const c=document.createElement('div');c.className='card kc-guides';
     c.innerHTML='<h2>📚 Guides</h2><p class="sub">Read before you go: real student discounts, when the mountain passes open, and a guide for every place.</p><div class="kc-glinks">'+L.slice(0,3).map(([h,t])=>`<a href="${h}">${t}</a>`).join('')+'</div>';
@@ -521,7 +524,7 @@ window.kcPhoto=(()=>{
   if(leg&&!leg.querySelector('.kc-glink'))leg.insertAdjacentHTML('afterbegin',L.map(([h,t])=>`<a class="kc-glink" href="${h}">${t.replace(/^\S+\s/,'')}</a>`).join(' · ')+' · ');
   const kf=document.querySelector('.kc-footer');
   if(kf&&!kf.querySelector('.kc-gcol')){const d=document.createElement('div');d.className='kc-gcol';d.innerHTML='<h4>Guides</h4><ul>'+L.map(([h,t])=>`<li><a href="${h}">${t.replace(/^\S+\s/,'')}</a></li>`).join('')+'</ul>';kf.appendChild(d)}
-  if(typeof HI==='object')Object.assign(HI,{'Guides':'गाइड','Read before you go: real student discounts, when the mountain passes open, and a guide for every place.':'जाने से पहले पढ़ें: छात्रों की असली छूट, पहाड़ी दर्रे कब खुलते हैं, और हर जगह की गाइड।','All 1,000 place guides':'सभी 1,000 जगहों की गाइड','Student savings':'छात्र बचत','Passes and permits':'दर्रे और परमिट','About':'हमारे बारे में','Trips under ₹5,000':'₹5,000 से कम की ट्रिप्स','Pick your city, budget and days. We show trips that fit, with real costs.':'अपना शहर, बजट और दिन चुनें। हम असली खर्च के साथ फिट होने वाली ट्रिप्स दिखाएँगे।','From':'कहाँ से','Budget per person':'प्रति व्यक्ति बजट','Days':'दिन','Share this trip':'यह ट्रिप शेयर करें','Friends open the full plan from the link. No app or sign-up needed.':'दोस्त लिंक से पूरा प्लान खोल सकते हैं। कोई ऐप या साइन-अप नहीं चाहिए।','Share trip link':'ट्रिप लिंक शेयर करें','Send on WhatsApp':'WhatsApp पर भेजें','Copy as text':'टेक्स्ट कॉपी करें','Full guide: sample budget, nearby places':'पूरी गाइड: अनुमानित बजट, आस-पास की जगहें'});
+  if(typeof HI==='object')Object.assign(HI,{'Guides':'गाइड','Read before you go: real student discounts, when the mountain passes open, and a guide for every place.':'जाने से पहले पढ़ें: छात्रों की असली छूट, पहाड़ी दर्रे कब खुलते हैं, और हर जगह की गाइड।','All 1,000 place guides':'सभी 1,000 जगहों की गाइड','Student savings':'छात्र बचत','Passes and permits':'दर्रे और परमिट','About':'हमारे बारे में','Trips under ₹5,000':'₹5,000 से कम की ट्रिप्स','Pick your city, budget and days. We show trips that fit, with estimated costs.':'अपना शहर, बजट और दिन चुनें। हम अनुमानित खर्च के साथ फिट होने वाली ट्रिप्स दिखाएँगे।','From':'कहाँ से','Budget per person':'प्रति व्यक्ति बजट','Days':'दिन','Share this trip':'यह ट्रिप शेयर करें','Friends open the full plan from the link. No app or sign-up needed.':'दोस्त लिंक से पूरा प्लान खोल सकते हैं। कोई ऐप या साइन-अप नहीं चाहिए।','Share trip link':'ट्रिप लिंक शेयर करें','Send on WhatsApp':'WhatsApp पर भेजें','Copy as text':'टेक्स्ट कॉपी करें','Full guide: sample budget, nearby places':'पूरी गाइड: अनुमानित बजट, आस-पास की जगहें'});
 })();
 
 /* ===== Hindi for all 1,000 place descriptions: loaded only when Hindi is switched on ===== */

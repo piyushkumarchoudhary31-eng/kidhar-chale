@@ -1,6 +1,6 @@
 from playwright.sync_api import sync_playwright
 URL='http://localhost:8791/kidhar-chale/'
-O='/tmp/claude-0/-home-claude/1d6d6033-5f43-54b1-b899-79f6ed6e4a1f/scratchpad/probe/'
+O='/home/claude/work/probe/'
 def tab(pg,t): pg.tap(f'nav.tabs button[data-v="{t}"]');pg.wait_for_timeout(700)
 def cur(pg): return pg.evaluate("location.hash+' tab='+(document.querySelector('nav.tabs button[aria-selected=true]')||{}).dataset?.v+' y='+Math.round(scrollY)")
 with sync_playwright() as p:

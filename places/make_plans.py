@@ -1,7 +1,7 @@
 """Make a sample plan for every Indian place from its nearest big city or gateway town, using the site's own planner."""
 import asyncio, json, math
 from playwright.async_api import async_playwright
-S = '/tmp/claude-0/-home-claude/1d6d6033-5f43-54b1-b899-79f6ed6e4a1f/scratchpad/'
+S = '/home/claude/work/'
 P = json.load(open(S + 'places.json'))
 CO = {}
 for l in open(S + 'coords.txt'):

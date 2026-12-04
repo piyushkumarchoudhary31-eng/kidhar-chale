@@ -1,7 +1,7 @@
 #!/bin/bash
 # Build the site and run every check. Usage: bash release.sh
 set -e
-S=/tmp/claude-0/-home-claude/1d6d6033-5f43-54b1-b899-79f6ed6e4a1f/scratchpad
+S=/home/claude/work
 cd $S && python3 build-sa.py >/dev/null && cp /home/claude/standalone/index.html /home/claude/kidhar-chale/index.html && python3 sec/csp.py
 pkill -f "node server.js" || true; sleep 0.5; (cd $S/acct && nohup node server.js > server.log 2>&1 &) ; sleep 1
 echo "--- backend"; cd $S/acct && node unit.js | tail -1 && node unit-rooms.js && node unit-ai.js && node unit-mail.js && node unit-gems.js

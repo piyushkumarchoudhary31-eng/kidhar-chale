@@ -1,7 +1,7 @@
 import asyncio,json,re,unicodedata,html,os
 from collections import defaultdict
 from playwright.async_api import async_playwright
-S='/tmp/claude-0/-home-claude/1d6d6033-5f43-54b1-b899-79f6ed6e4a1f/scratchpad/'
+S='/home/claude/work/'
 OUT='/home/claude/kidhar-chale/places/og/';os.makedirs(OUT,exist_ok=True)
 P=json.load(open(S+'places.json'))
 def slug(s):
