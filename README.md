@@ -18,3 +18,7 @@ Paths inside the scripts point to /home/claude/work (moved from the old scratchp
 ## Added 4 Dec 2026 (trust round)
 - `trust/edit_pages.py` edits About, Privacy and Terms in gh-pages; `trust/make_costs_page.py` builds how-costs-work.html from the About page's head and footer; `trust/fix.js` goes to assets/fix.js; `trust/page-css-add.css` was appended to assets/page.css. Snapshots of the resulting pages are in `trust/pages/`.
 - `places/make_pages.py`: BEEN list (badges), plain-word timings, report line, "updated" byline.
+
+## Added 5 Dec 2026 (Trip Chat)
+- `chat/kc-chat.js` + `chat/kc-chat.css`: Trip Chat module, listed in modules.txt (build-sa.py injects it). Understands English, Hindi script and Hinglish; drives the site's own planner (#p-go), so AI plans come through the same path when AI is on.
+- Tests: chat/t_parse.py (25 sentences), t_flow.py / t_flow2.py (whole conversations), t_safety.py (injection, memory, ?ask= link, Hindi), t_shots.py (phone, laptop, dark). tests/full.py: quiz chip selector now #w-fromq.

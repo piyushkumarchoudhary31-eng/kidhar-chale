@@ -51,7 +51,7 @@ async def main_app(b,p,name,dark=False):
     if await pg.locator('.kc-consent').count():await pg.click('.kc-consent [data-c="yes"]')
     else:bad(tag,'no consent banner with analytics on')
   # quiz: tap a city chip, check step 2 slides in
-  chip=pg.locator('#v-plan button:has-text("Delhi")').first
+  chip=pg.locator('#w-fromq button:has-text("Delhi")').first
   if await chip.count() and await chip.is_visible():
     await chip.click();await pg.wait_for_timeout(900)
   # explore search suggestions
