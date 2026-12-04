@@ -16,4 +16,5 @@ The planner turns a start city, places, days and a budget into a day-by-day plan
 
 ## About
 - [About the maker](https://piyushkumarchoudhary31-eng.github.io/kidhar-chale/about.html)
+- [How costs are worked out](https://piyushkumarchoudhary31-eng.github.io/kidhar-chale/how-costs-work.html): the fare, bed and food rules behind every budget, where facts come from, and what the site cannot promise
 - [Privacy](https://piyushkumarchoudhary31-eng.github.io/kidhar-chale/privacy.html)
