@@ -1,2 +1,2 @@
 acct/kc-account.js acct/kc-account.css tablet/kc-tablet.css rooms/kc-rooms.js aiweb/kc-ai-web.js trip/kc-trip.js visa/kc-visa.js fx/kc-fx.js gems/kc-gems.js hi2/kc-hi2.js fix/kc-fix.js fix/kc-fix.css routemap/kc-routemap.js routemap/kc-routemap.css ux2/kc-ux2.js ux2/kc-ux2.css
- chat/kc-chat.js chat/kc-chat.css
+ chat/kc-chat.js chat/kc-chat.css premium/kc-premium.js premium/kc-premium.css

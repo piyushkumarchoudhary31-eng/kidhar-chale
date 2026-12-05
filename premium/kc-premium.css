@@ -1,0 +1,250 @@
+/* ===== PREMIUM LAYER (5 Dec 2026) =====
+   Same brand (sandstone, Jodhpur blue, marigold, Big Shoulders + Instrument Sans, emojis), finished like a
+   premium app: soft layered surfaces instead of thick outlines, filled inputs, pill chips that glide between
+   states, a floating frosted tab bar, sheets that slide up, and one calm motion curve everywhere. */
+
+/* ---------- 1. tokens ---------- */
+:root{
+  --bg:#F2EEE6;--surface:#FFFDF9;--surface2:#F4F0E8;--line:#E6DFD2;--muted:#6B6255;
+  --edge:rgba(43,38,31,.12);--hair:rgba(43,38,31,.08);
+  --glass:rgba(255,253,249,.78);--scrim:rgba(24,20,15,.38);
+  --sh1:0 1px 2px rgba(60,42,20,.05),0 4px 16px rgba(60,42,20,.05);
+  --sh2:0 2px 6px rgba(60,42,20,.06),0 14px 34px rgba(60,42,20,.10);
+  --sh3:0 10px 24px rgba(60,42,20,.12),0 30px 70px rgba(60,42,20,.16);
+  --glow:0 6px 18px color-mix(in srgb,var(--accent) 32%,transparent);
+  --r1:10px;--r2:14px;--r3:20px;--rp:999px;
+  --ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.4,.64,1);
+  --kc-out:var(--ease);--kc-io:cubic-bezier(.65,0,.35,1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121009;--surface:#1B1813;--surface2:#24201A;--line:#322C24;--muted:#ADA392;
+  --edge:rgba(238,231,216,.11);--hair:rgba(238,231,216,.07);
+  --glass:rgba(27,24,19,.74);--scrim:rgba(0,0,0,.55);
+  --sh1:0 1px 2px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.22);
+  --sh2:0 2px 8px rgba(0,0,0,.4),0 16px 38px rgba(0,0,0,.35);
+  --sh3:0 12px 30px rgba(0,0,0,.5),0 34px 80px rgba(0,0,0,.45);
+  --glow:0 6px 20px color-mix(in srgb,var(--accent) 26%,transparent)}}
+:root[data-theme="dark"]{
+  --bg:#121009;--surface:#1B1813;--surface2:#24201A;--line:#322C24;--muted:#ADA392;
+  --edge:rgba(238,231,216,.11);--hair:rgba(238,231,216,.07);
+  --glass:rgba(27,24,19,.74);--scrim:rgba(0,0,0,.55);
+  --sh1:0 1px 2px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.22);
+  --sh2:0 2px 8px rgba(0,0,0,.4),0 16px 38px rgba(0,0,0,.35);
+  --sh3:0 12px 30px rgba(0,0,0,.5),0 34px 80px rgba(0,0,0,.45);
+  --glow:0 6px 20px color-mix(in srgb,var(--accent) 26%,transparent)}
+/* the route map keeps its crisp outlines */
+.kt-svg{--edge:#2B261F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kt-svg{--edge:#8D8371}}
+:root[data-theme="dark"] .kt-svg{--edge:#8D8371}
+
+/* ---------- 2. base ---------- */
+html{-webkit-tap-highlight-color:transparent;text-rendering:optimizeLegibility}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+::selection{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 70%,transparent)!important;outline-offset:2px!important;box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 14%,transparent)!important}
+
+/* ---------- 3. type ---------- */
+.brand{letter-spacing:-.01em}
+.tagline{letter-spacing:.01em}
+.eyebrow,.kc-kick{letter-spacing:.09em!important}
+h2,h3{letter-spacing:-.005em}
+.sub{line-height:1.5}
+
+/* ---------- 4. surfaces ---------- */
+.card{border:1px solid var(--edge)!important;border-radius:var(--r3)!important;background:var(--surface);box-shadow:var(--sh1);padding:18px}
+#p-out .card{box-shadow:var(--sh1)}
+.card .card{box-shadow:none}
+.totals .tot,.stat3 div,.steps div{border:0!important;background:var(--surface2)!important;border-radius:var(--r2)!important;padding:10px 12px}
+.pill{border-radius:var(--rp)!important;padding:3px 10px!important;font-weight:700;letter-spacing:.01em;border:0!important}
+.pill.good{background:color-mix(in srgb,var(--good) 14%,var(--surface))!important;color:var(--good)!important}
+hr{border:0;border-top:1px solid var(--hair)}
+
+/* ---------- 5. buttons ---------- */
+button,.btnlink,a.btn{border-radius:var(--r1)!important;border:1px solid var(--edge)!important;background:var(--surface);box-shadow:0 1px 1px rgba(60,42,20,.04);
+  transition:transform .22s var(--ease),box-shadow .25s var(--ease),background-color .2s ease,border-color .2s ease,color .2s ease}
+button.ghost{border-style:solid!important;background:transparent;box-shadow:none}
+button.primary,.btnlink.primary,.kc-consent button[data-c="yes"]{border:0!important;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 92%,#fff),var(--accent))!important;color:var(--accent-ink)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),var(--glow)!important;letter-spacing:.01em}
+@media (hover:hover) and (pointer:fine){
+  button:not(:disabled):not(nav.tabs button):not(.seg button):hover{transform:translateY(-1px);box-shadow:var(--sh1)}
+  button.primary:not(:disabled):hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 24px color-mix(in srgb,var(--accent) 38%,transparent)!important;filter:saturate(1.05)}}
+button:not(:disabled):active{transform:scale(.97)!important;transition-duration:.08s}
+button:disabled{opacity:.5}
+
+/* ---------- 6. inputs ---------- */
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea{
+  border:1px solid transparent!important;background-color:var(--surface2)!important;border-radius:var(--r2)!important;padding:12px 14px;
+  box-shadow:inset 0 0 0 1px var(--hair);transition:box-shadow .22s var(--ease),background-color .2s ease}
+input:not([type=checkbox]):not([type=radio]):hover,select:hover,textarea:hover{box-shadow:inset 0 0 0 1px var(--edge)}
+input:not([type=checkbox]):not([type=radio]):focus,select:focus,textarea:focus{background-color:var(--surface)!important;outline:0!important;
+  box-shadow:inset 0 0 0 1.5px var(--accent),0 0 0 4px color-mix(in srgb,var(--accent) 13%,transparent)!important}
+input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--muted) 75%,transparent)}
+.ac-list{border:1px solid var(--edge)!important;border-radius:var(--r2)!important;box-shadow:var(--sh2)!important;background:var(--surface)!important;overflow:hidden;animation:kcpDrop .22s var(--ease)}
+.ac-list button{border:0!important;border-radius:0!important;box-shadow:none!important}
+label{font-weight:600}
+input[type=checkbox],input[type=radio]{accent-color:var(--accent)}
+
+/* ---------- 7. chips, toggles, choice tiles ---------- */
+.chip,.quick button,nav.jump a,.kc-jump button,.kc-types button{border-radius:var(--rp)!important;padding:9px 15px!important;background:var(--surface)!important;border:1px solid var(--edge)!important;box-shadow:none}
+.chip[aria-pressed="true"],.quick button[aria-pressed="true"],.quick button.on,#wiz .on,.kc-types button[aria-pressed="true"]{
+  background:var(--accent)!important;color:var(--accent-ink)!important;border-color:transparent!important;box-shadow:var(--glow)!important}
+.opt,.genre{border-radius:var(--r2)!important;border:1px solid var(--edge)!important;background:var(--surface)!important;box-shadow:var(--sh1)}
+.opt[aria-pressed="true"],.genre[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 10%,var(--surface))!important;color:var(--ink)!important;
+  border-color:color-mix(in srgb,var(--accent) 55%,transparent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent),var(--sh1)!important}
+.genre[aria-pressed="true"] small{color:var(--accent)!important;opacity:1}
+.sopt button{border-radius:var(--r2)!important;box-shadow:none}
+.sopt button[aria-pressed="true"]{border-color:color-mix(in srgb,var(--accent) 55%,transparent)!important;background:color-mix(in srgb,var(--accent) 7%,var(--surface))!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent)}
+.sopt a{border-radius:var(--r1)!important}
+.stepper button{width:46px;height:46px;border-radius:50%!important;font-size:20px;padding:0}
+.stepper input{border-radius:var(--r2)!important}
+
+/* segmented control: a soft track with a pill that slides (JS adds .kc-segind) */
+.seg{position:relative;isolation:isolate;background:var(--surface2)!important;border:0!important;border-radius:var(--r2)!important;padding:4px!important;box-shadow:inset 0 0 0 1px var(--hair)!important}
+.seg button{border:0!important;box-shadow:none!important;border-radius:calc(var(--r2) - 4px)!important;background:transparent!important;color:var(--muted)!important;font-weight:700;position:relative;z-index:1;transition:color .3s var(--ease)!important;transform:none!important}
+.seg button[aria-selected="true"]{color:var(--accent-ink)!important;background:transparent!important}
+.seg:not(.kc-segon) button[aria-selected="true"]{background:var(--accent)!important}
+.kc-segind{position:absolute;z-index:0;left:0;top:0;border-radius:calc(var(--r2) - 4px);background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 92%,#fff),var(--accent));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),var(--glow);pointer-events:none;transition:transform .42s var(--ease),width .42s var(--ease),height .42s var(--ease)}
+#kc-pa>.seg{border-radius:var(--r2)!important;margin-bottom:12px!important;align-self:stretch}
+#kc-pa>.card{border-top-left-radius:var(--r3)!important}
+@media (min-width:700px){#kc-pa>.seg{align-self:flex-start;min-width:360px}}
+
+/* ---------- 8. header + ticket ---------- */
+header.top{padding-block:20px 14px}
+.kc-lang{border-radius:var(--rp)!important;padding:8px 14px!important;background:var(--surface)!important;box-shadow:var(--sh1)!important}
+.pass{border-radius:var(--r3)!important;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 88%,#fff 0%),color-mix(in srgb,var(--accent) 80%,#000))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 30px color-mix(in srgb,var(--accent) 28%,transparent)!important;border:0!important}
+.kc-tripchip{border-radius:var(--rp)!important;box-shadow:var(--sh1)}
+
+/* ---------- 9. hero ---------- */
+.kc-kick{display:inline-flex;align-items:center;gap:8px}
+.kc-kick .kc-prem{display:inline-block;padding:3px 9px;border-radius:var(--rp);font-size:11px;letter-spacing:.12em;color:#2A1A04;
+  background:linear-gradient(135deg,#F3CB7A,#E3A23B 55%,#C98418);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 3px 10px rgba(201,132,24,.3)}
+@media (min-width:1024px){#kc-hero{border:1px solid var(--edge)!important;border-radius:28px!important;box-shadow:var(--sh2)!important;
+  background:radial-gradient(1200px 400px at 100% 0%,color-mix(in srgb,var(--tag) 14%,transparent),transparent 60%),linear-gradient(180deg,var(--surface),color-mix(in srgb,var(--surface) 70%,var(--bg)))!important}}
+
+/* ---------- 10. tab bar ---------- */
+nav.tabs{background:var(--glass)!important;-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);
+  border:1px solid var(--edge)!important;box-shadow:var(--sh2)!important}
+@media (max-width:1023px){nav.tabs{border-radius:24px!important;padding:6px!important}}
+nav.tabs button{border:0!important;box-shadow:none!important;background:transparent!important;color:var(--muted)!important;transform:none!important}
+nav.tabs button[aria-selected="true"]{color:var(--accent)!important}
+nav.tabs button svg{transition:transform .35s var(--spring)}
+nav.tabs button[aria-selected="true"] svg{transform:translateY(-1px) scale(1.08)}
+nav.tabs .kc-ind{background:color-mix(in srgb,var(--accent) 12%,var(--surface))!important;border-radius:18px!important;outline:0!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 18%,transparent)}
+nav.tabs.kc-ind-anim .kc-ind{transition:transform .5s var(--ease),width .5s var(--ease),height .5s var(--ease),opacity .2s!important}
+@media (min-width:1024px){.kc-side nav.tabs{background:transparent!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none!important;border:0!important}
+  .kc-side nav.tabs .kc-ind{border-radius:var(--rp)!important}}
+
+/* ---------- 11. plan ---------- */
+.leg{border-color:var(--hair)!important}
+.card.tag::before{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 14%,transparent)}
+.big{letter-spacing:-.01em}
+details.sight{border:1px solid var(--edge)!important;border-radius:var(--r2)!important;background:var(--surface)!important}
+details.paycity{border-top:1px solid var(--hair)!important}
+
+/* ---------- 12. explore, now, tools ---------- */
+#x-list .place{transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+@media (hover:hover){#x-list .place:hover{transform:translateY(-2px);box-shadow:var(--sh2)}}
+.kc-ph{border-radius:calc(var(--r3) - 6px)!important;overflow:hidden}
+.ptags span{border-radius:var(--rp)!important;border:0!important;background:var(--surface2)!important}
+.helpgrid a{border:1px solid var(--edge)!important;border-radius:var(--r2)!important;background:var(--surface)!important;box-shadow:var(--sh1);transition:transform .22s var(--ease),box-shadow .25s var(--ease)}
+.helpgrid a:active{transform:scale(.96)}
+.kc-try button{border-radius:var(--r2)!important;box-shadow:var(--sh1)}
+.kc-fold>h3{transition:color .2s ease}
+.kc-fold>h3::after{transition:transform .4s var(--ease)!important}
+.kc-vrow{border-color:var(--hair)!important}
+
+/* ---------- 13. sheets, tour, banners ---------- */
+@keyframes kcpUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes kcpScale{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes kcpDrop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes kcpFade{from{opacity:0}to{opacity:1}}
+.kc-sheet:not(.kcc){background:var(--scrim)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:kcpFade .28s ease-out!important}
+.kc-sheet-in{border:1px solid var(--edge)!important;border-radius:26px!important;box-shadow:var(--sh3)!important;animation:kcpScale .42s var(--ease)!important}
+@media (max-width:699px){.kc-sheet:not(.kcc){align-items:flex-end!important}
+  .kc-sheet-in{border-radius:26px 26px 0 0!important;border-bottom:0!important;animation:kcpUp .46s var(--ease)!important;padding-top:26px!important;position:relative}
+  .kc-sheet-in::before{content:"";position:absolute;top:9px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:var(--edge)}}
+.kc-tour{background:var(--scrim)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.kc-tour-card{border:1px solid var(--edge)!important;border-radius:26px!important;box-shadow:var(--sh3)!important;animation:kcpScale .5s var(--ease)!important}
+.kc-consent{border:1px solid var(--edge)!important;border-radius:var(--r3)!important;box-shadow:var(--sh3)!important;background:var(--glass)!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+
+/* ---------- 14. floating Ask button ---------- */
+.kc-chat-fab{background:var(--glass)!important;color:var(--ink)!important;border:1px solid var(--edge)!important;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+  box-shadow:var(--sh2)!important;padding:10px 15px 10px 12px!important;transition:transform .45s var(--ease),opacity .3s ease,box-shadow .3s var(--ease)!important}
+.kc-chat-fab span{color:var(--accent)}
+.kc-chat-fab.kc-tuck{transform:translateY(16px) scale(.9);opacity:0;pointer-events:none}
+
+/* ---------- 15. trip chat ---------- */
+.kcc{background:var(--bg)!important}
+.kcc-head{position:relative;z-index:2;background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);border-bottom:1px solid var(--hair)!important}
+.kcc-badge{border:0!important;background:var(--surface2);border-radius:var(--rp)!important;padding:3px 9px!important;letter-spacing:.06em!important}
+.kcc-hbtn button{border-radius:var(--rp)!important;background:var(--surface)!important;box-shadow:var(--sh1)!important;border:1px solid var(--edge)!important}
+.kcc-log{gap:12px!important;padding-top:18px!important}
+.kcc-msg{border-radius:20px!important;font-size:15.5px}
+.kcc-msg.kcc-new{animation:kcpMsg .42s var(--ease) backwards}
+@keyframes kcpMsg{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+.kcc-msg.me{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 92%,#fff),var(--accent))!important;box-shadow:var(--glow);border-bottom-right-radius:6px!important;transform-origin:100% 100%}
+.kcc-msg.bot{background:var(--surface)!important;border:1px solid var(--edge)!important;box-shadow:var(--sh1);border-bottom-left-radius:6px!important;transform-origin:0 100%}
+.kcc-msg.bot.bare{background:none!important;border:0!important;box-shadow:none}
+.kcc-card{border:1px solid var(--edge)!important;border-radius:var(--r3)!important;background:var(--surface)!important;box-shadow:var(--sh1);padding:14px 16px!important}
+.kcc-msg.bot .kcc-card{box-shadow:none;background:var(--surface2)!important;border-color:var(--hair)!important}
+.kcc-msg.bot.bare>.kcc-card{background:var(--surface)!important;box-shadow:var(--sh1);border-color:var(--edge)!important}
+.kcc-bar{height:8px!important;border-radius:var(--rp)!important;gap:2px}
+.kcc-bar i{border-radius:var(--rp)}
+.kcc-warn{border:0!important;background:color-mix(in srgb,var(--tag) 12%,var(--surface2))!important;border-radius:var(--r2)!important}
+.kcc-chip{border:1px solid var(--edge)!important;background:var(--surface)!important;box-shadow:var(--sh1);padding:9px 14px!important;font-weight:600;
+  transition:transform .22s var(--ease),box-shadow .25s var(--ease),border-color .2s ease,color .2s ease}
+@media (hover:hover){.kcc-chip:hover{transform:translateY(-1px);box-shadow:var(--sh2)}}
+.kcc-chip:active{transform:scale(.96)}
+.kcc-sugg .kcc-chip{animation:kcpMsg .4s var(--ease) backwards}
+.kcc-sugg .kcc-chip:nth-child(2){animation-delay:.04s}.kcc-sugg .kcc-chip:nth-child(3){animation-delay:.08s}.kcc-sugg .kcc-chip:nth-child(4){animation-delay:.12s}.kcc-sugg .kcc-chip:nth-child(n+5){animation-delay:.16s}
+.kcc-in{border-top:1px solid var(--hair)!important;background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);align-items:center!important}
+.kcc-in textarea{border-radius:24px!important;padding:12px 16px!important}
+.kcc-in button{border-radius:50%!important;width:46px;height:46px;min-width:46px!important;padding:0!important}
+.kcc-mic{background:var(--surface)!important;box-shadow:var(--sh1)!important}
+.kcc-typing{padding:12px 16px!important}
+.kc-ask{border:1px solid var(--edge)!important;border-radius:var(--r3)!important;box-shadow:var(--sh1);background:var(--surface)!important;padding:16px!important}
+.kc-ask-row input{border-radius:var(--rp)!important;padding-inline:18px!important}
+.kc-ask-row button{border-radius:var(--rp)!important;padding-inline:22px!important}
+.kc-ask .kcc-chip{box-shadow:none;background:var(--surface2)!important;border-color:transparent!important}
+@media (min-width:1024px){.kcc,.kc-sheet.kcc{border-left:1px solid var(--edge)!important;box-shadow:var(--sh3)}}
+
+/* ---------- 16. calmer motion ---------- */
+@keyframes kcRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+section[id^="v-"]:not([hidden])>*{animation-duration:.42s!important;animation-timing-function:var(--ease)!important}
+section[id^="v-"]:not([hidden])>*:nth-child(2){animation-delay:.04s!important}
+section[id^="v-"]:not([hidden])>*:nth-child(3){animation-delay:.08s!important}
+section[id^="v-"]:not([hidden])>*:nth-child(4){animation-delay:.12s!important}
+section[id^="v-"]:not([hidden])>*:nth-child(n+5){animation-delay:.15s!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+
+/* chat panel opens and closes softly */
+@keyframes kcpSheetUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes kcpSheetIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+.kcc,.kc-sheet.kcc{animation:kcpSheetUp .46s var(--ease)!important}
+.kcc.kcc-out{opacity:0;transform:translateY(22px);transition:opacity .22s ease,transform .26s var(--kc-io)}
+@media (min-width:1024px){.kcc,.kc-sheet.kcc{animation-name:kcpSheetIn!important}.kcc.kcc-out{transform:translateX(24px)}
+  body{transition:padding-right .45s var(--ease)}}
+/* route map frame and pins */
+.kt-map{border:1px solid var(--edge)!important;border-radius:var(--r2)!important;box-shadow:inset 0 0 0 1px var(--hair)}
+.kt-dot{border:2px solid var(--surface)!important;box-shadow:0 2px 8px rgba(0,0,0,.18)!important}
+.kt-ico{box-shadow:var(--sh1)}
+/* Trips under ₹X and other option rows use the same pills */
+.kc-chip{border-radius:var(--rp)!important;padding:9px 16px!important;background:var(--surface)!important;border:1px solid var(--edge)!important;box-shadow:none!important;font-weight:600}
+.kc-chip[aria-pressed="true"]{background:var(--accent)!important;color:var(--accent-ink)!important;border-color:transparent!important;box-shadow:var(--glow)!important}
+.kc-chips{gap:8px!important}
+/* example prompts under the hero box: one swipeable row on phones */
+@media (max-width:699px){.kc-ask-eg{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px 4px;scroll-padding-inline:16px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 22px),transparent)}
+  .kc-ask-eg::-webkit-scrollbar{display:none}.kc-ask-eg .kcc-chip{flex:none;white-space:nowrap}}
+/* dashed boxes become calm tonal panels; dashed rows become hairlines (ticket perforation and map keys keep their dashes) */
+.surprise,.msg,.kc-more,.kc-tsum,.kc-pnote{border:0!important;background:var(--surface2)!important;border-radius:var(--r2)!important;box-shadow:inset 0 0 0 1px var(--hair)}
+.pill.ex{border-style:solid!important;border-color:var(--hair)!important}
+.leg,.stayblk,.payrow,.stop,.lwrow,.kl-tip{border-style:solid!important;border-color:var(--hair)!important}
+/* number boxes without the browser's spinner arrows */
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.stepper input{font-family:var(--display)!important;font-size:24px!important;font-weight:800;text-align:center}
+/* date and select boxes match the rest */
+select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%)!important;
+  background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%!important;background-size:5px 5px,5px 5px!important;background-repeat:no-repeat!important;padding-right:34px!important}

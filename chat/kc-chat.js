@@ -230,9 +230,9 @@ function me(text){LOG.push({me:true,h:esc(text)});saveAll();if(box)render()}
 let CHIPS=[];function setChips(c){CHIPS=c;if(!box)return;const el=box.querySelector('.kcc-sugg');el.innerHTML=chipsHTML(c);wireChips(el)}
 function wireChips(el){el.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>send(b.dataset.say));
   el.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>act(b.dataset.act,b.dataset.v))}
-function render(){const lg=box.querySelector('.kcc-log');
-  lg.innerHTML=(LOG.length?'':intro())+LOG.map(m=>`<div class="kcc-msg ${m.me?'me':'bot'}${!m.me&&/^<div class="kcc-card/.test(m.h)&&m.h.lastIndexOf('<div class="kcc-card')===0?' bare':''}">${m.h}</div>`).join('')+(busy?`<div class="kcc-msg bot kcc-typing" aria-label="Working"><i></i><i></i><i></i></div>`:'');
-  wireChips(lg);requestAnimationFrame(()=>{lg.scrollTop=lg.scrollHeight})}
+let SHOWN=-1;function render(){const lg=box.querySelector('.kcc-log');const first=SHOWN<0;
+  lg.innerHTML=(LOG.length?'':intro())+LOG.map((m,i)=>`<div class="kcc-msg ${m.me?'me':'bot'}${!m.me&&/^<div class="kcc-card/.test(m.h)&&m.h.lastIndexOf('<div class="kcc-card')===0?' bare':''}${(first?i>=LOG.length-1:i>=SHOWN)?' kcc-new':''}">${m.h}</div>`).join('')+(busy?`<div class="kcc-msg bot kcc-typing kcc-new" aria-label="Working"><i></i><i></i><i></i></div>`:'');
+  SHOWN=LOG.length;wireChips(lg);requestAnimationFrame(()=>{lg.scrollTo({top:lg.scrollHeight,behavior:first||matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})}
 const STARTERS=()=>[['🏜 Jodhpur se 3 din, ₹5,000','Jodhpur se Jaisalmer 3 din 5000 me'],['🏔 Himachal, 5 days in March','Himachal 5 days in March from Delhi under 8000'],['🎒 Weekend from Delhi under ₹4,000','Weekend trip from Delhi under 4000'],['💎 Offbeat places in December','Offbeat places in December from Mumbai, 4 days, 10k'],['📅 Best time to visit Ladakh?','Best time to visit Leh?'],['🛕 What to see in Varanasi?','What to see in Varanasi?']];
 function intro(){return `<div class="kcc-msg bot kcc-intro"><b>Namaste! Tell me your trip the way you'd tell a friend.</b><br>Where you're starting, where you want to go (or what kind of place), how many days and your budget. English, Hindi or Hinglish all work.<p class="kcc-eg">For example: <i>“Jodhpur se 3 din ka trip, 5000 me, pahad”</i> or paste a reel caption with places in it.</p></div>`}
 function open(prefill,autosend){
@@ -264,7 +264,7 @@ function open(prefill,autosend){
   else if(matchMedia('(pointer:fine)').matches)ta.focus();
   if(window.kcTrack)try{kcTrack('chat_open')}catch(e){}
 }
-function close(){if(!box)return;box.remove();box=null;document.body.classList.remove('kcc-open')}
+function close(){if(!box)return;const b=box;box=null;SHOWN=-1;document.body.classList.remove('kcc-open');b.classList.add('kcc-out');setTimeout(()=>b.remove(),matchMedia('(prefers-reduced-motion:reduce)').matches?0:260)}
 
 /* ---------- conversation ---------- */
 const routeTxt=()=>[CTX.from,...CTX.places].filter(Boolean).join(' → ')+(CTX.days?` · ${CTX.days} day${CTX.days>1?'s':''}`:'');

@@ -22,3 +22,7 @@ Paths inside the scripts point to /home/claude/work (moved from the old scratchp
 ## Added 5 Dec 2026 (Trip Chat)
 - `chat/kc-chat.js` + `chat/kc-chat.css`: Trip Chat module, listed in modules.txt (build-sa.py injects it). Understands English, Hindi script and Hinglish; drives the site's own planner (#p-go), so AI plans come through the same path when AI is on.
 - Tests: chat/t_parse.py (25 sentences), t_flow.py / t_flow2.py (whole conversations), t_safety.py (injection, memory, ?ask= link, Hindi), t_shots.py (phone, laptop, dark). tests/full.py: quiz chip selector now #w-fromq.
+
+## Added 5 Dec 2026 (premium look)
+- `premium/kc-premium.css` + `premium/kc-premium.js` (last in modules.txt): softer tokens, cards, buttons, filled inputs, pill chips, frosted tab bar, sliding pill on .seg switches, smooth <details>, Ask button tucks on scroll, “Premium” mark in the hero line. `premium/page-premium.css` was appended to assets/page.css for guide pages. Tagline: “Premium trip planning · free forever”.
+- Screens before/after: premium/audit.py <folder> then sheet.py <folder>.
