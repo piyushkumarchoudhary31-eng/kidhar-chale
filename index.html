@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'sha256-034McULo8MapBdCdrQhn7wwqEPsJdhOkRlW9G71oRDc=' 'sha256-F4TAd5H14KFLhdiZ3LVlHhptajNyAym77pM1zozj1lI=' 'sha256-QoMl/ODRUCIcosF0+RcqJlCA2wvXgi/HQBKCTD3HNKU=' 'sha256-Yi7Zu0BvK1zlFBdx7rMrIMy4tBRrdH+L2ULX+9f72q0=' 'sha256-mVxH3zaRxHh9pfc2fwkS8ddSGLedvYpfRiinvJ1+bU0=' 'sha256-tSDjBzDeD8Wp8RTN8hwV8HY79/g5mUaYfFN/dsH1BPA=' 'sha256-vxi/t+awC7kQuygqreVovXvw6IW7mvjhlB/w4PW3Bb0=' https://cdnjs.cloudflare.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://upload.wikimedia.org https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.g.doubleclick.net https://www.google.com; connect-src 'self' https://open.er-api.com https://en.wikipedia.org https://commons.wikimedia.org https://api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://upload.wikimedia.org https://*.g.doubleclick.net https://www.google.com; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'sha256-034McULo8MapBdCdrQhn7wwqEPsJdhOkRlW9G71oRDc=' 'sha256-F4TAd5H14KFLhdiZ3LVlHhptajNyAym77pM1zozj1lI=' 'sha256-PVSIhwNj8WBrVYT59F4DceBSRBmQgNL1vq8fqfO1gMI=' 'sha256-QoMl/ODRUCIcosF0+RcqJlCA2wvXgi/HQBKCTD3HNKU=' 'sha256-Yi7Zu0BvK1zlFBdx7rMrIMy4tBRrdH+L2ULX+9f72q0=' 'sha256-tSDjBzDeD8Wp8RTN8hwV8HY79/g5mUaYfFN/dsH1BPA=' 'sha256-vxi/t+awC7kQuygqreVovXvw6IW7mvjhlB/w4PW3Bb0=' https://cdnjs.cloudflare.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://upload.wikimedia.org https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.g.doubleclick.net https://www.google.com; connect-src 'self' https://open.er-api.com https://en.wikipedia.org https://commons.wikimedia.org https://api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://upload.wikimedia.org https://*.g.doubleclick.net https://www.google.com; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Free trip planner and trip cost calculator for India: day-by-day bus and train routes, cheap stays and estimated costs in ₹. 643 places in India. No sign-up.">
@@ -6000,16 +6000,30 @@ async function send(text){
   if(o.ask&&!o.places.length&&o.state){const mp=MAINOF[o.state]||(PL().find(p=>p.state===o.state)||{}).n;if(mp)o.places=[mp]}
   if(o.ask&&o.places.length&&!o.days&&!o.budget&&!E.addPlaces){return answerPlace(o.places[0],o.ask)}
   merge(o);saveAll();
-  if(E.reset){LOG=[{me:true,h:esc(text)}];saveAll();render();return bot(L('Okay, fresh start! Where do you want to go?','Theek hai, naya trip! Kahan chalna hai?'),STARTERS())}
+  if(E.reset){LOG=[{me:true,h:esc(text)}];CTX.asked='to';saveAll();render();return bot(L('Okay, fresh start! Where do you want to go?','Theek hai, naya trip! Kahan chalna hai?')+(CTX.from?L(` (Starting from <b>${esc(CTX.from)}</b>.)`,` (<b>${esc(CTX.from)}</b> se.)`):''),CTX.from?[...nearChips(CTX.from),['💡 Suggest places for me','suggest places']]:STARTERS())}
   /* nothing understood */
   if(!o.places.length&&!o.state&&!o.region&&!o.days&&!o.budget&&!o.types.length&&!o.from&&!o.people&&!o.start&&!Object.keys(E).length&&!o.wantIdeas&&!o.style&&!o.move&&!o.sleep){
     const ai=await aiAnswer(text);if(ai)return;
     return bot(L(`Sorry, I didn't get that. I can plan a trip, suggest places, change your plan or tell you about a place.`,`Maaf kijiye, samajh nahi aaya. Main trip plan kar sakta hoon, jagah suggest kar sakta hoon, ya kisi jagah ke baare mein bata sakta hoon.`)+`<p class="kcc-eg">Try: <i>“Delhi se Rishikesh 3 din 4000”</i> or <i>“best time for Spiti”</i>.</p>`,STARTERS().slice(0,4))}
   return step()}
 
+/* nearby places worth a trip from a city, for “where to?” buttons */
+function nearChips(city){const oc=window.bgCoordsExact&&window.bgCoordsExact(city);if(!oc)return[];const m=new Date().getMonth()+1;
+  const km=(a,b)=>{const r=v=>v*Math.PI/180,q=Math.sin(r(b.la-a.la)/2)**2+Math.cos(r(a.la))*Math.cos(r(b.la))*Math.sin(r(b.lo-a.lo)/2)**2;return 12742*Math.asin(Math.sqrt(q))};
+  return PL().filter(p=>p.reg&&p.reg[0]!=='X'&&p.n.toLowerCase()!==city.toLowerCase()&&hasMonth(p,m)).map(p=>{const c=window.bgCoordsExact(p.n);return c?{p,d:km(oc,c)}:null})
+    .filter(x=>x&&x.d>=60&&x.d<=450).sort((a,b)=>(a.p.cost-b.p.cost)||(a.d-b.d)).slice(0,24).sort((a,b)=>a.d-b.d).filter((x,i)=>i%2===0).slice(0,4).map(x=>[`📍 ${x.p.n}`,`to ${x.p.n}`])}
+function askWhere(){const c=CTX;c.asked='to';saveAll();
+  return bot(L(`You're starting from <b>${esc(c.from)}</b>. Where do you want to go from there?`,`<b>${esc(c.from)}</b> se shuru. Wahan se kahan jaana hai?`),[...nearChips(c.from),['💡 Suggest places for me','suggest places']])}
 function fromChips(){return ['Delhi','Mumbai','Jaipur','Jodhpur','Bengaluru','Kolkata'].map(c=>[c,'from '+c])}
 async function step(){
   const c=CTX;
+  /* the start city can't also be the destination */
+  const same=c.from&&c.places.find(p=>p.toLowerCase()===c.from.toLowerCase());
+  if(same){c.places=c.places.filter(p=>p!==same);
+    if(c.fromMem&&!c.places.length){c.from='';c.fromMem=false;c.asked='same';saveAll();
+      return bot(L(`Is <b>${esc(same)}</b> where you start, or where you want to go?`,`<b>${esc(same)}</b> se shuru karna hai, ya <b>${esc(same)}</b> jaana hai?`),[[`🏠 I start from ${same}`,`from ${same}`],[`📍 I want to go to ${same}`,`go to ${same}`]])}
+    if(!c.places.length&&!c.state&&!c.region&&!c.types.length)return askWhere()}
+  if(c.asked==='same'&&c.from&&!c.places.length&&!c.state&&!c.region&&!c.types.length)return askWhere();
   if(!c.from){c.asked='from';saveAll();return bot(L('Where will you start from?','Aap kahan se nikloge?'),fromChips())}
   const fm=c.fromMem?L(`Starting from <b>${esc(c.from)}</b> (say “from Mumbai” to change). `,`<b>${esc(c.from)}</b> se (badalna ho to likho “Mumbai se”). `):'';
   if(!c.days){c.asked='days';saveAll();return bot(fm+L('How many days do you have, counting travel both ways?','Kitne din ka trip hai? (aana-jaana mila ke)'),[['Weekend (2)','2 days'],['3 days','3 days'],['4 days','4 days'],['5 days','5 days'],['1 week','7 days']])}
@@ -6116,7 +6130,9 @@ async function plan(){
     const fixes=[...document.querySelectorAll('#p-err [data-fix]')].map(b=>[`Use ${b.dataset.to}`,`plan ${c.places.map(x=>x.toLowerCase()===b.dataset.fix.toLowerCase()?b.dataset.to:x).join(', ')}`]);
     const e=$('#p-err');if(e)e.hidden=true;
     const need=(tmp.textContent.match(/at least (\d+) days/)||[])[1];
-    return bot('⚠️ '+esc(tmp.textContent.trim()),fixes.length?fixes:need?[[`Make it ${need} days`,`${need} days`],...(c.places.length>1?[['Remove the last place','remove '+c.places[c.places.length-1]]]:[]),['Allow overnight journeys','overnight journeys ok']]:[['Add ₹2,000',`budget ${c.budget+2000}`],['One more day','add one more day']])}
+    if(/starting city/i.test(tmp.textContent)){c.places=c.places.filter(x=>x.toLowerCase()!==String(c.from).toLowerCase());saveAll();return askWhere()}
+    const money=/budget|₹|cost/i.test(tmp.textContent);
+    return bot('⚠️ '+esc(tmp.textContent.trim()),fixes.length?fixes:need?[[`Make it ${need} days`,`${need} days`],...(c.places.length>1?[['Remove the last place','remove '+c.places[c.places.length-1]]]:[]),['Allow overnight journeys','overnight journeys ok']]:money?[['Add ₹2,000',`budget ${c.budget+2000}`],['One more day','add one more day']]:[['📍 Change the place','change place'],['🆕 New trip','new trip']])}
   c.planned=true;saveAll();
   const p=r.plan,t=sums(p),ppl=c.people||1,over=t.sum>c.budget*1.05,left=c.budget-t.sum;
   const bar=[['travel','🚌 Travel'],['stay','🛏 Stay'],['food','🍛 Food'],['sight','🎟 Tickets'],['other','Other']].filter(([k])=>t[k]>0);
@@ -6149,6 +6165,8 @@ send=async function(text){
   if(busy)return;
   if(/^use order /.test(tl)){if(!box)open();me('Use the cheaper order');CTX.places=t.slice(10).split(',').map(s=>s.trim()).filter(Boolean);CTX.orderChecked=true;saveAll();return plan()}
   if(/^keep my order$/.test(tl)){if(!box)open();me('Keep my order');CTX.orderChecked=true;saveAll();return plan()}
+  if(/^change place$/.test(tl)){if(!box)open();me('Change the place');CTX.places=[];CTX.planned=false;saveAll();return askWhere()}
+  if(/^suggest places$/.test(tl)){if(!box)open();me('Suggest places for me');CTX.places=[];CTX.asked='';saveAll();return step()}
   if(/^more ideas$/.test(tl)){if(!box)open();me('Show other ideas');return ideas()}
   if(/^change budget$/.test(tl)){if(!box)open();me('Change budget');CTX.budget=0;saveAll();return step()}
   if(box&&!CTX.planned&&(CTX.places.length||CTX.state||CTX.region)){const o=parse(t);if(o.places.length===1&&!o.from&&!o.days&&!o.budget&&!o.types.length&&!o.ask&&t.split(/\s+/).length<=3&&!CTX.places.includes(o.places[0])){me(t);CTX.from=o.places[0];CTX.fromMem=false;MEM.home=MEM.home||CTX.from;saveAll();return step()}}
